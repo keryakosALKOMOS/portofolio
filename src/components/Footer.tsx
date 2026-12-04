@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Mail, MapPin, Smartphone } from "lucide-react";
+import { Check, Copy, Mail, MapPin, Smartphone } from "lucide-react";
 import {
   GithubIcon as Github,
   LinkedinIcon as Linkedin,
@@ -20,13 +20,30 @@ const FLOATING_CHIPS = [
 ];
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const [selectedScope, setSelectedScope] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
   const ctaRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ctaRef,
     offset: ["start end", "end end"],
   });
   const chipsY = useTransform(scrollYProgress, [0, 1], [50, -30]);
+
+  const activeScopeLabel = t.cta.scopes[selectedScope] || t.cta.scopes[0];
+  const whatsappText = encodeURIComponent(
+    language === "ar"
+      ? `أهلاً كيرياكوس، مهتم نشتغل مع بعض على مشروع: ${activeScopeLabel}`
+      : `Hi Keryakos, I'd love to collaborate on a ${activeScopeLabel} project.`
+  );
+  const whatsappUrl = `https://wa.me/201272964356?text=${whatsappText}`;
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText("kerooegypt2030@gmail.com");
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   const socialLinks = [
     { icon: Linkedin, href: "https://www.linkedin.com/in/keryakos-alkis/", label: "LinkedIn" },
@@ -79,18 +96,42 @@ export default function Footer() {
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight mb-5">
             {t.cta.title}{" "}
-            <span className="inline-block px-3 py-0.5 bg-[#C8FF3D] text-[#0B0F19] border-2 border-[#0B0F19] rounded-2xl shadow-[6px_6px_0_#0B0F19] rotate-1">
+            <motion.span
+              whileHover={{ rotate: -2, scale: 1.04 }}
+              className="inline-block px-3 py-0.5 bg-[#C8FF3D] text-[#0B0F19] border-2 border-[#0B0F19] rounded-2xl shadow-[6px_6px_0_#0B0F19] rotate-1"
+            >
               {t.cta.highlight}
-            </span>
+            </motion.span>
           </h2>
 
-          <p className="text-base sm:text-xl text-white/85 max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-base sm:text-xl text-white/85 max-w-xl mx-auto mb-8 leading-relaxed">
             {t.cta.subtitle}
           </p>
 
+          {/* Interactive Project Scope Selector */}
+          <div className="mb-8">
+            <p className="font-mono text-xs font-bold text-[#C8FF3D] mb-3">{t.cta.scopeLabel}</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {t.cta.scopes.map((scope, idx) => (
+                <button
+                  key={scope}
+                  type="button"
+                  onClick={() => setSelectedScope(idx)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-black border-2 border-[#0B0F19] transition-all cursor-pointer ${
+                    selectedScope === idx
+                      ? "bg-[#C8FF3D] text-[#0B0F19] shadow-[3px_3px_0_#0B0F19]"
+                      : "bg-[#0B0F19]/45 text-white hover:bg-[#0B0F19]/80"
+                  }`}
+                >
+                  {scope}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
             <a
-              href="https://wa.me/201272964356"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="tactile-btn tactile-btn-lime px-8 py-4 text-base"
@@ -100,11 +141,19 @@ export default function Footer() {
             </a>
             <a
               href="mailto:kerooegypt2030@gmail.com"
-              className="tactile-btn tactile-btn-light px-8 py-4 text-base"
+              className="tactile-btn tactile-btn-light px-7 py-4 text-base"
             >
               <Mail className="w-5 h-5" />
               {t.cta.email}
             </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="tactile-btn px-6 py-4 text-sm bg-[#0B0F19] text-[#C8FF3D] shadow-[0_6px_0_#0B0F19] hover:-translate-y-0.5"
+            >
+              {copiedEmail ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              <span>{copiedEmail ? t.cta.copied : t.cta.copyEmail}</span>
+            </button>
           </div>
 
           <div className="flex justify-center items-center gap-3">

@@ -2,7 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Activity, Box, GitBranch, GitCommit, GitPullRequest, Play, Server, Star, Terminal } from "lucide-react";
+import {
+  Activity,
+  Box,
+  GitBranch,
+  GitCommit,
+  GitPullRequest,
+  Play,
+  Server,
+  Star,
+  Terminal,
+} from "lucide-react";
 import { GithubIcon as Github } from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
 import ScrollWatermark from "@/components/ScrollWatermark";
@@ -19,13 +29,35 @@ const PIPELINE_LOGS = [
   "[SUCCESS] Deployment completed with zero downtime!",
 ];
 
+const COMMAND_OUTPUTS: Record<string, string[]> = {
+  whoami: [
+    "Keryakos Alkis Felopater",
+    "Role: Fullstack Developer · Flutter Engineer · DevOps Architect",
+    "Location: Egypt | Status: Available for impactful products",
+  ],
+  "stack --list": [
+    "Web: Next.js 16, React 19, TypeScript, Tailwind v4, Node.js, PostgreSQL",
+    "Mobile/Desktop: Flutter, Dart, BLoC, Electron, SQLite, Supabase, Firebase",
+    "DevOps: Docker, Kubernetes, GitHub Actions, AWS, Nginx, Prometheus, Grafana",
+  ],
+  "projects --top": [
+    "01. Al-Mustashar Wood ERP (Electron + React + SQLite)",
+    "02. Re3aya Church & Education System (Flutter + Supabase + Firebase)",
+    "03. Educational Platform LMS (Next.js + Node.js + PostgreSQL)",
+    "04. DOKRAN Store (Next.js + Redux + Node.js)",
+  ],
+};
+
 export default function DevOpsShowcase() {
   const { t } = useLanguage();
   const [logCount, setLogCount] = useState(1);
   const [runKey, setRunKey] = useState(0);
   const [activeStage, setActiveStage] = useState(0);
+  const [customOutput, setCustomOutput] = useState<string[] | null>(null);
+  const [activeCmd, setActiveCmd] = useState<string>("deploy --prod");
 
   useEffect(() => {
+    if (customOutput !== null) return;
     const interval = setInterval(() => {
       setLogCount((prev) => {
         if (prev >= PIPELINE_LOGS.length) {
@@ -41,7 +73,24 @@ export default function DevOpsShowcase() {
     }, 450);
 
     return () => clearInterval(interval);
-  }, [runKey]);
+  }, [runKey, customOutput]);
+
+  const runDeploy = () => {
+    setCustomOutput(null);
+    setActiveCmd("deploy --prod");
+    setLogCount(1);
+    setActiveStage(0);
+    setRunKey((k) => k + 1);
+  };
+
+  const runPresetCommand = (cmd: string) => {
+    if (cmd === "deploy --prod") {
+      runDeploy();
+      return;
+    }
+    setActiveCmd(cmd);
+    setCustomOutput(COMMAND_OUTPUTS[cmd] || []);
+  };
 
   const stages = [
     {
@@ -83,7 +132,7 @@ export default function DevOpsShowcase() {
 
       <div className="container mx-auto max-w-6xl relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <span className="inline-block font-mono text-xs font-bold tracking-[0.22em] text-[#2563EB] mb-3">
               {t.devops.kicker}
@@ -99,16 +148,31 @@ export default function DevOpsShowcase() {
 
           <button
             type="button"
-            onClick={() => {
-              setLogCount(1);
-              setActiveStage(0);
-              setRunKey((k) => k + 1);
-            }}
+            onClick={runDeploy}
             className="tactile-btn tactile-btn-lime px-6 py-3 text-sm shrink-0"
           >
             <Play className="w-4 h-4 fill-current" />
             {t.devops.rerun}
           </button>
+        </div>
+
+        {/* Interactive Command Chips */}
+        <div className="flex flex-wrap items-center gap-2 mb-6">
+          <span className="text-xs font-bold text-[#0B0F19]/65 me-1">{t.devops.tryHint}</span>
+          {["deploy --prod", "whoami", "stack --list", "projects --top"].map((cmd) => (
+            <button
+              key={cmd}
+              type="button"
+              onClick={() => runPresetCommand(cmd)}
+              className={`px-3 py-1.5 rounded-full font-mono text-xs font-bold border-2 border-[#0B0F19] transition-all cursor-pointer ${
+                activeCmd === cmd
+                  ? "bg-[#0B0F19] text-[#C8FF3D] shadow-[2px_2px_0_#2563EB]"
+                  : "bg-white text-[#0B0F19] hover:bg-[#C8FF3D]"
+              }`}
+            >
+              $ {cmd}
+            </button>
+          ))}
         </div>
 
         {/* Terminal + Stages */}
@@ -131,23 +195,39 @@ export default function DevOpsShowcase() {
               className="p-6 font-mono text-xs sm:text-sm space-y-2 flex-1 min-h-[270px]"
               style={{ direction: "ltr" }}
             >
-              <div className="text-[#C8FF3D] font-bold">$ ./deploy.sh --env production</div>
-              {PIPELINE_LOGS.slice(0, logCount).map((log, idx) => (
-                <motion.div
-                  key={`${runKey}-${idx}`}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className={
-                    log.includes("SUCCESS")
-                      ? "text-[#C8FF3D] font-bold pt-2"
-                      : "text-white/80"
-                  }
-                >
-                  {log}
-                </motion.div>
-              ))}
-              {logCount < PIPELINE_LOGS.length && (
+              <div className="text-[#C8FF3D] font-bold">
+                $ {activeCmd === "deploy --prod" ? "./deploy.sh --env production" : activeCmd}
+              </div>
+
+              {customOutput !== null
+                ? customOutput.map((line, idx) => (
+                    <motion.div
+                      key={`${activeCmd}-${idx}`}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.18, delay: idx * 0.06 }}
+                      className="text-white/85"
+                    >
+                      {line}
+                    </motion.div>
+                  ))
+                : PIPELINE_LOGS.slice(0, logCount).map((log, idx) => (
+                    <motion.div
+                      key={`${runKey}-${idx}`}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className={
+                        log.includes("SUCCESS")
+                          ? "text-[#C8FF3D] font-bold pt-2"
+                          : "text-white/80"
+                      }
+                    >
+                      {log}
+                    </motion.div>
+                  ))}
+
+              {customOutput === null && logCount < PIPELINE_LOGS.length && (
                 <span className="inline-block w-2.5 h-4 bg-[#C8FF3D] animate-pulse" />
               )}
             </div>
@@ -169,11 +249,14 @@ export default function DevOpsShowcase() {
                   }`}
                 >
                   <div
-                    className={`w-12 h-12 rounded-2xl border-2 border-[#0B0F19] flex items-center justify-center shrink-0 ${
+                    className={`w-12 h-12 rounded-2xl border-2 border-[#0B0F19] flex items-center justify-center shrink-0 relative ${
                       isActive ? "bg-[#C8FF3D] text-[#0B0F19]" : "bg-[#E8EEFB] text-[#2563EB]"
                     }`}
                   >
                     <stage.icon className="w-6 h-6" />
+                    {isActive && (
+                      <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#FF5A36] border border-[#0B0F19] animate-ping" />
+                    )}
                   </div>
                   <div className="flex-1">
                     <span

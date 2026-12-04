@@ -11,6 +11,8 @@ import {
   ExternalLink,
   Grid,
   Layers,
+  Pause,
+  Play,
   Terminal,
   X,
 } from "lucide-react";
@@ -69,6 +71,7 @@ export default function Projects() {
   const [showAllGrid, setShowAllGrid] = useState(false);
   const [modalIndex, setModalIndex] = useState<number | null>(null);
   const [compactViewport, setCompactViewport] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(false);
 
   const dragStart = useRef<number | null>(null);
   const dragDelta = useRef(0);
@@ -99,6 +102,14 @@ export default function Projects() {
     window.addEventListener("resize", updateViewport);
     return () => window.removeEventListener("resize", updateViewport);
   }, []);
+
+  useEffect(() => {
+    if (!autoPlay || modalIndex !== null || filteredProjects.length <= 1) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % filteredProjects.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [autoPlay, modalIndex, filteredProjects.length]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -360,6 +371,17 @@ export default function Projects() {
             className="w-12 h-12 rounded-full bg-white text-[#0B0F19] border-2 border-[#0B0F19] shadow-[0_4px_0_#0B0F19] flex items-center justify-center disabled:opacity-40 hover:bg-[#C8FF3D] transition-colors cursor-pointer"
           >
             <ChevronRight className="w-6 h-6" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAutoPlay((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-4 h-12 rounded-full border-2 border-[#0B0F19] shadow-[0_4px_0_#0B0F19] text-xs font-black transition-colors cursor-pointer ${
+              autoPlay ? "bg-[#C8FF3D] text-[#0B0F19]" : "bg-[#0B0F19] text-white hover:bg-[#141B2D]"
+            }`}
+          >
+            {autoPlay ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+            <span>{autoPlay ? t.projects.pausePlay : t.projects.autoPlay}</span>
           </button>
         </div>
 

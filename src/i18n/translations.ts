@@ -29,6 +29,12 @@ export const translations = {
       subtitle: "the Future",
       p1: "I am a passionate engineer obsessed with solving complex problems through elegant code and robust infrastructure. My expertise spans fullstack web development, Flutter mobile applications, and Cloud & DevOps engineering.",
       p2: "Whether it's crafting a pixel-perfect modern UI/UX experience, designing automated CI/CD pipelines, or optimizing scalable systems, I bring a product-minded approach to technical execution.",
+      stats: [
+        { value: 13, suffix: "+", label: "Shipped Systems" },
+        { value: 3, suffix: "", label: "Core Disciplines" },
+        { value: 1248, suffix: "+", label: "Git Commits" },
+        { value: 99, suffix: ".9%", label: "Reliability Focus" },
+      ],
       cards: [
         { title: "Fullstack Web", desc: "Building scalable and responsive modern web applications with Next.js & Node.js." },
         { title: "Flutter Mobile", desc: "Creating cross-platform mobile experiences with buttery 60fps animations." },
@@ -80,6 +86,8 @@ export const translations = {
       code: "Code",
       live: "Live Demo",
       details: "Case Study",
+      autoPlay: "Auto-Rotate",
+      pausePlay: "Pause",
       showAll: "Show All Projects",
       hideAll: "Hide Grid View",
       filters: {
@@ -112,6 +120,64 @@ export const translations = {
       stars: "Stars Earned",
       contributions: "Contributions in last year"
     },
+    architecture: {
+      kicker: "BLUEPRINTS",
+      title: "System",
+      subtitle: "Architecture",
+      desc: "Explore how data, state, and containers flow in the production systems I engineer. Click any node to inspect.",
+      tabs: [
+        {
+          id: "fullstack",
+          label: "Fullstack Web",
+          summary: "Edge-cached SSR frontend backed by stateless APIs, relational integrity, and real-time sync.",
+          nodes: [
+            { title: "Next.js App Router", tag: "FRONTEND", latency: "18ms", desc: "Hybrid SSR/SSG UI with React Server Components, Tailwind v4, and Framer Motion." },
+            { title: "Node.js / Express API", tag: "GATEWAY", latency: "24ms", desc: "RESTful & WebSocket endpoints protected with JWT HttpOnly auth and Zod validation." },
+            { title: "PostgreSQL + Prisma", tag: "DATABASE", latency: "9ms", desc: "Normalized relational schema with atomic transactions and indexed queries." },
+            { title: "Docker + Nginx", tag: "RUNTIME", latency: "3ms", desc: "Containerized microservices with reverse proxy, TLS, and health checks." },
+          ],
+        },
+        {
+          id: "flutter",
+          label: "Flutter & Offline ERP",
+          summary: "60fps cross-platform UI paired with offline-first local storage and cloud synchronization.",
+          nodes: [
+            { title: "Flutter / Electron UI", tag: "CLIENT", latency: "16ms", desc: "RTL-native Arabic & English interfaces at 60fps across iOS, Android, and Desktop." },
+            { title: "BLoC / Zustand State", tag: "STATE", latency: "1ms", desc: "Predictable event-driven state management with zero UI jank." },
+            { title: "SQLite Local Engine", tag: "OFFLINE", latency: "2ms", desc: "Instant offline reads/writes with atomic transactions and backup snapshots." },
+            { title: "Supabase / Firebase", tag: "CLOUD SYNC", latency: "42ms", desc: "Row-Level Security (RLS), Edge Functions, and real-time cloud replication." },
+          ],
+        },
+        {
+          id: "devops",
+          label: "DevOps & Observability",
+          summary: "Automated CI/CD pipelines shipping immutable containers to monitored Kubernetes clusters.",
+          nodes: [
+            { title: "GitHub Actions", tag: "CI/CD", latency: "Auto", desc: "Automated lint, unit/E2E Playwright tests, and multi-stage builds on push." },
+            { title: "Docker Registry", tag: "CONTAINER", latency: "Layer Cache", desc: "Lightweight production images built deterministically across environments." },
+            { title: "Kubernetes + Nginx", tag: "CLUSTER", latency: "Zero-Downtime", desc: "Rolling pod deployments, auto-scaling, and ingress traffic routing." },
+            { title: "Prometheus + Grafana", tag: "METRICS", latency: "Real-Time", desc: "Custom dashboards tracking API latency, error rates, and CPU/RAM." },
+          ],
+        },
+      ],
+    },
+    commandPalette: {
+      button: "⌘K",
+      placeholder: "Type a command, project, or section...",
+      empty: "No matching commands found.",
+      copied: "Copied to clipboard!",
+      groups: {
+        navigation: "Jump to Section",
+        projects: "Open Project Case Study",
+        actions: "Quick Actions",
+      },
+      actions: {
+        toggleLang: "Switch to Arabic (عربي)",
+        copyEmail: "Copy Email (kerooegypt2030@gmail.com)",
+        copyPhone: "Copy Phone (+20 127 296 4356)",
+        downloadCv: "Download Resume PDF",
+      },
+    },
     devops: {
       kicker: "INFRASTRUCTURE",
       title: "Live",
@@ -119,15 +185,20 @@ export const translations = {
       description: "Automated CI/CD pipelines, container orchestration, and cloud deployments.",
       terminalTitle: "deploy.sh — production",
       rerun: "Re-run Pipeline",
-      architecture: "Pipeline Stages"
+      architecture: "Pipeline Stages",
+      tryHint: "Try interactive commands:",
     },
     cta: {
       kicker: "LET'S COLLABORATE",
       title: "Got a project worth",
       highlight: "shipping fast?",
       subtitle: "From fullstack web apps to Flutter mobile and DevOps pipelines — let's build it together.",
+      scopeLabel: "What are we building?",
+      scopes: ["Fullstack Web App", "Flutter Mobile App", "Desktop ERP / POS", "DevOps & Cloud"],
       whatsapp: "Chat on WhatsApp",
       email: "Send an Email",
+      copyEmail: "Copy Email",
+      copied: "Email Copied!",
     },
     footer: {
       desc: "Fullstack Developer, Flutter Mobile Developer, and DevOps Engineer. Building the future of scalable digital experiences.",
@@ -168,6 +239,12 @@ export const translations = {
       subtitle: "المستقبل",
       p1: "أنا مهندس شغوف بحل المشاكل المعقدة باستخدام كود برمجي نظيف وبنية تحتية قوية. تشمل خبرتي تطوير الويب الشامل، تطبيقات الموبايل باستخدام فلاتر، وهندسة الحوسبة السحابية والديف أوبس.",
       p2: "سواء كان الهدف تصميم واجهات مستخدم حديثة ومثالية، أو تصميم مسارات تلقائية (CI/CD)، أو تحسين الأنظمة القابلة للتوسع، فإنني أقدم نهجاً عملياً يركز على جودة المنتج النهائي.",
+      stats: [
+        { value: 13, suffix: "+", label: "مشروع ونظام منجز" },
+        { value: 3, suffix: "", label: "تخصصات رئيسية" },
+        { value: 1248, suffix: "+", label: "تعديل برمجي (Commits)" },
+        { value: 99, suffix: ".9%", label: "اعتمادية واستقرار" },
+      ],
       cards: [
         { title: "مطور ويب شامل", desc: "بناء تطبيقات ويب حديثة، متجاوبة، وقابلة للتوسع باستخدام Next.js و Node.js." },
         { title: "تطبيقات فلاتر", desc: "إنشاء تطبيقات موبايل عبر الأنظمة المختلفة مع حركات (Animations) سلسة." },
@@ -219,6 +296,8 @@ export const translations = {
       code: "الكود",
       live: "معاينة",
       details: "تفاصيل المشروع",
+      autoPlay: "تشغيل تلقائي",
+      pausePlay: "إيقاف مؤقت",
       showAll: "عرض كل المشاريع",
       hideAll: "إخفاء الشبكة",
       filters: {
@@ -251,6 +330,64 @@ export const translations = {
       stars: "النجوم الحاصل عليها",
       contributions: "مساهمة في آخر سنة"
     },
+    architecture: {
+      kicker: "المعمارية",
+      title: "كيف تعمل",
+      subtitle: "الأنظمة",
+      desc: "استكشف تدفق البيانات وإدارة الحالة والحاويات في الأنظمة الإنتاجية اللي ببنيها. اضغط على أي عقدة للتفاصيل.",
+      tabs: [
+        {
+          id: "fullstack",
+          label: "تطبيقات الويب (Fullstack)",
+          summary: "واجهة أمامية سريعة بتقنية SSR مع خوادم آمنة، قواعد بيانات علائقية، وتحديثات لحظية.",
+          nodes: [
+            { title: "Next.js App Router", tag: "FRONTEND", latency: "18ms", desc: "واجهات SSR/SSG سريعة باستخدام React Server Components و Tailwind v4 و Framer Motion." },
+            { title: "Node.js / Express API", tag: "GATEWAY", latency: "24ms", desc: "نقاط اتصال REST و WebSockets محمية بـ JWT HttpOnly وفحص بيانات Zod." },
+            { title: "PostgreSQL + Prisma", tag: "DATABASE", latency: "9ms", desc: "هيكلة بيانات علائقية دقيقة مع معاملات ذرية (Transactions) وفهرسة سريعة." },
+            { title: "Docker + Nginx", tag: "RUNTIME", latency: "3ms", desc: "تشغيل داخل حاويات مع Reverse Proxy وشهادات أمان ومراقبة مستمرة." },
+          ],
+        },
+        {
+          id: "flutter",
+          label: "فلاتر وأنظمة ERP",
+          summary: "واجهات سلسة بسرعة 60fps تعمل بدون إنترنت مع مزامنة سحابية آمنة.",
+          nodes: [
+            { title: "Flutter / Electron UI", tag: "CLIENT", latency: "16ms", desc: "واجهات عربية RTL وإنجليزية أصلية عبر الموبايل والكمبيوتر بسلاسة تامة." },
+            { title: "BLoC / Zustand State", tag: "STATE", latency: "1ms", desc: "إدارة حالة دقيقة ومنظمة تمنع أي بطء أو تضارب في البيانات." },
+            { title: "SQLite Local Engine", tag: "OFFLINE", latency: "2ms", desc: "قراءة وكتابة فورية دون إنترنت مع نسخ احتياطي آلي وحفظ ذري للمعاملات." },
+            { title: "Supabase / Firebase", tag: "CLOUD SYNC", latency: "42ms", desc: "صلاحيات RLS، دوال Edge Functions، ومزامنة سحابية فورية." },
+          ],
+        },
+        {
+          id: "devops",
+          label: "الديف أوبس والمراقبة",
+          summary: "مسارات نشر آلية تنقل الكود من GitHub إلى حاويات Docker و Kubernetes مراقبة بالكامل.",
+          nodes: [
+            { title: "GitHub Actions", tag: "CI/CD", latency: "تلقائي", desc: "فحص الكود والاختبارات وبناء النسخ تلقائياً فور كل رفع (Push)." },
+            { title: "Docker Registry", tag: "CONTAINER", latency: "Layer Cache", desc: "حزم خفيفة وثابتة تضمن نفس بيئة التشغيل بين التطوير والإنتاج." },
+            { title: "Kubernetes + Nginx", tag: "CLUSTER", latency: "Zero-Downtime", desc: "تحديث متدرج للحاويات، توسع تلقائي، وتوجيه ذكي لحركة المرور." },
+            { title: "Prometheus + Grafana", tag: "METRICS", latency: "لحظي", desc: "لوحات مراقبة لقياس زمن الاستجابة واستهلاك الموارد وتنبيهات فورية." },
+          ],
+        },
+      ],
+    },
+    commandPalette: {
+      button: "⌘K",
+      placeholder: "ابحث عن قسم، مشروع، أو أمر سريع...",
+      empty: "مفيش نتائج مطابقة.",
+      copied: "تم النسخ بنجاح!",
+      groups: {
+        navigation: "الانتقال السريع",
+        projects: "فتح تفاصيل مشروع",
+        actions: "أوامر سريعة",
+      },
+      actions: {
+        toggleLang: "التحويل للإنجليزية (EN)",
+        copyEmail: "نسخ الإيميل (kerooegypt2030@gmail.com)",
+        copyPhone: "نسخ رقم الموبايل (+20 127 296 4356)",
+        downloadCv: "تحميل السيرة الذاتية PDF",
+      },
+    },
     devops: {
       kicker: "البنية التحتية",
       title: "مسار",
@@ -258,15 +395,20 @@ export const translations = {
       description: "مسارات CI/CD تلقائية، إدارة الحاويات، ونشر التطبيقات السحابية.",
       terminalTitle: "deploy.sh — الإنتاج",
       rerun: "إعادة تشغيل المسار",
-      architecture: "مراحل النشر"
+      architecture: "مراحل النشر",
+      tryHint: "جرّب أوامر تفاعلية:",
     },
     cta: {
       kicker: "تواصل معي",
       title: "جاهز نبدأ",
       highlight: "مشروعك الجاي؟",
       subtitle: "من تطبيقات الويب والموبايل لحد البنية التحتية على السحابة — خلينا نبني حاجة تشتغل بسرعة وكفاءة.",
+      scopeLabel: "إيه نوع المشروع اللي محتاج تبنيه؟",
+      scopes: ["تطبيق ويب (Fullstack)", "تطبيق موبايل (Flutter)", "نظام كاشير / ERP", "بنية سحابية و DevOps"],
       whatsapp: "تواصل واتساب",
       email: "ابعت إيميل",
+      copyEmail: "نسخ الإيميل",
+      copied: "تم نسخ الإيميل!",
     },
     footer: {
       desc: "مطور ويب شامل، مطور تطبيقات فلاتر، ومهندس ديف أوبس. أبني مستقبل التجارب الرقمية القابلة للتوسع.",

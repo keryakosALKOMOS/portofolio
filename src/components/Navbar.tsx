@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Globe, Menu, X } from "lucide-react";
+import { Command, Globe, Menu, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { OPEN_COMMAND_PALETTE_EVENT } from "@/components/CommandPalette";
 
 const SECTION_IDS = ["hero", "about", "projects", "skills", "experience", "devops", "contact"] as const;
 
@@ -110,6 +111,16 @@ export default function Navbar() {
         })}
 
         <div className="w-[2px] h-5 bg-[#0B0F19]/15 mx-1" />
+
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))}
+          aria-label="Open command palette"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#0B0F19] text-[#F6F4EE] text-xs font-mono font-bold hover:bg-[#2563EB] transition-colors cursor-pointer"
+        >
+          <Command className="w-3 h-3 text-[#C8FF3D]" />
+          <span>K</span>
+        </button>
 
         <button
           onClick={toggleLanguage}
