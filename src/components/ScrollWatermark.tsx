@@ -34,6 +34,7 @@ export default function ScrollWatermark({
   return (
     <div
       ref={ref}
+      dir="ltr"
       aria-hidden="true"
       className={`pointer-events-none select-none overflow-hidden ${className}`}
     >

@@ -180,9 +180,11 @@
   will-change: transform;
 }
 
-.animate-marquee:hover,
-.animate-marquee-reverse:hover {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .animate-marquee:hover,
+  .animate-marquee-reverse:hover {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes spin-slow {
