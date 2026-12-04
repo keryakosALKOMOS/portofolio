@@ -144,12 +144,12 @@ export default function ProjectClient({
                   href={src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block rounded-2xl overflow-hidden aspect-video border-2 border-[#0B0F19] bg-white shadow-[5px_5px_0_#0B0F19] hover:-translate-y-1 transition-transform"
+                  className="group block rounded-2xl overflow-hidden aspect-video border-2 border-[#0B0F19] bg-[#0B0F19] shadow-[5px_5px_0_#0B0F19] hover:-translate-y-1 transition-transform"
                 >
                   <img
                     src={src}
                     alt={`${project.title} screenshot ${idx + 1}`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                 </a>
               ))}

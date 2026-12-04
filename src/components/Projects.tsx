@@ -355,6 +355,24 @@ export default function Projects() {
           </button>
         </div>
 
+        {/* Quick-Jump Project Pills */}
+        <div className="flex flex-wrap justify-center gap-2 mt-6 max-w-4xl mx-auto">
+          {filteredProjects.map((project, idx) => (
+            <button
+              key={project.title}
+              type="button"
+              onClick={() => setCurrentIndex(idx)}
+              className={`px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                currentIndex === idx
+                  ? "bg-[#C8FF3D] text-[#0B0F19] border-[#0B0F19] shadow-[2px_2px_0_#0B0F19]"
+                  : "bg-[#0B0F19]/40 text-white/90 border-white/20 hover:bg-[#0B0F19]/75"
+              }`}
+            >
+              {project.title}
+            </button>
+          ))}
+        </div>
+
         {/* Toggle Full Grid */}
         <div className="text-center mt-8">
           <button
