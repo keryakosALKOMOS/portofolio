@@ -20,6 +20,70 @@ export interface ProjectDetails {
 }
 
 export const projectsData: Record<string, ProjectDetails> = {
+  "al-mustashar": {
+    id: "al-mustashar",
+    title: "Al-Mustashar Wood Trading ERP",
+    role: "Desktop / Fullstack Developer",
+    longDescription: {
+      en: "Al-Mustashar is a comprehensive offline-first desktop ERP system built for wood trading companies and warehouses on Windows and macOS. Featuring a full RTL Arabic interface, it combines an exact timber measurement engine (cubic meters and linear meters without unit mixing), batch-level inventory tracking, atomic sales and purchase invoicing, customer/supplier ledgers, treasury management, and 15+ financial and inventory reports with PDF and Excel exports.",
+      ar: "نظام المستشار هو تطبيق سطح مكتب متكامل (ERP) يعمل دون اتصال بالإنترنت لإدارة شركات ومخازن تجارة الأخشاب على Windows و macOS بواجهة عربية كاملة (RTL). يجمع النظام بين محرك دقيق لحساب قياسات الأخشاب (المتر المكعب والمتر الطولي دون خلط)، إدارة المخزون بالدفعات (Batches)، فواتير البيع والشراء، حسابات العملاء والموردين، الخزينة والمصروفات، وأكثر من 15 تقريراً مالياً ومخزنياً مع التصدير لـ PDF و Excel."
+    },
+    technicalDetails: {
+      en: "Engineered with Electron, React 19, TypeScript, Tailwind CSS v4, and Zustand for reactive state. Local persistence runs on SQLite (better-sqlite3) with Drizzle ORM inside atomic database transactions, paired with decimal.js and integer minor units (piasters) to guarantee zero floating-point rounding drift. Tested end-to-end with Vitest, React Testing Library, and Playwright Electron E2E, plus automated SQLite Backup API snapshots.",
+      ar: "تم بناء النظام باستخدام Electron و React 19 و TypeScript و Tailwind CSS v4 مع Zustand لإدارة الحالة. تعتمد قاعدة البيانات المحلية على SQLite (better-sqlite3) و Drizzle ORM داخل معاملات ذرية (Transactions)، مع مكتبة decimal.js ووحدات القروش الصحيحة لضمان دقة مالية بنسبة 100% دون أخطاء تقريب. مدعوم باختبارات Vitest و Playwright E2E ونظام نسخ احتياطي آلي عبر SQLite Backup API."
+    },
+    features: {
+      en: [
+        "Accurate timber volume (m³) and linear meter calculator with multi-batch inventory tracking.",
+        "Cash, credit, and partial-payment invoices with returns, cancellation rollback, and A4 / 80mm thermal Arabic PDF printing.",
+        "Customer & supplier cumulative account ledgers with idempotent payment and receipt vouchers.",
+        "Treasury & expense tracking with opening balance, inflows, outflows, and real-time net cashflow.",
+        "15+ financial & stock reports (Net Profit after COGS, Debtors, Low Stock, Cashflow) exportable to PDF and Excel (.xlsx).",
+        "Automated and pre-restore backups powered by SQLite Backup API."
+      ],
+      ar: [
+        "محرك دقيق لحساب حجم الأخشاب بالمتر المكعب والأمتار الطولية مع تتبع الدفعات وسجل حركات غير قابل للتعديل.",
+        "فواتير بيع وشراء نقدي وآجل ودفع جزئي مع المرتجعات وطباعة احترافية لنموذج A4 وإيصالات حرارية 80مم.",
+        "كشوف حسابات تفصيلية للعملاء والموردين بالأرصدة التراكمية وسندات قبض وصرف.",
+        "إدارة الخزينة والمصروفات لمتابعة الرصيد الافتتاحي والوارد والمنصرف والتدفق النقدي.",
+        "أكثر من 15 تقريراً مالياً ومخزنياً (صافي الربح الفعلي، المديونيات، تقييم المخزون، النواقص) مع التصدير لـ PDF و Excel.",
+        "نظام نسخ احتياطي واستعادة آلي باستخدام SQLite Backup API."
+      ]
+    },
+    technologies: ["Electron", "React 19", "TypeScript", "Tailwind CSS v4", "SQLite", "Drizzle ORM", "Zustand", "Recharts", "Playwright"]
+  },
+  "re3aya": {
+    id: "re3aya",
+    title: "Re3aya (رِعَايَة) Registry & Education System",
+    role: "Flutter & Fullstack Architect",
+    longDescription: {
+      en: "Re3aya is a production-ready church family registry and educational progression management system built for priests and dioceses across Egypt. Combining a cross-platform Flutter application with a centralized Web Admin Dashboard, it models permanent individual identities across multiple family memberships, automatic family-name inheritance upon marriage, manual per-church family numbering, and strict educational milestone verification.",
+      ar: "منظومة رِعَايَة هي تطبيق وموقع متكامل لإدارة سجلات الأسر الكنسية ومتابعة المراحل التعليمية في مصر. تدمج المنظومة بين تطبيق Flutter متعدد المنصات ولوحة إدارة ورقابة مركزية على الويب، مع نموذج بيانات يمنع تكرار الشخص عند تغيّر دوره الأسري، وتوريث تلقائي لاسم العائلة عند الزواج، وترقيم يدوي مستقل للأسر داخل كل كنيسة، ومحطات تحقق للمراحل التعليمية."
+    },
+    technicalDetails: {
+      en: "Built with Flutter & Dart using the BLoC state management pattern and clean repository layers, integrated with Firebase (Auth, Cloud Firestore) and Supabase PostgreSQL with Row-Level Security (RLS) policies and Edge Functions for an idempotent annual September 1st academic progression scheduler. Includes Egyptian National ID and mobile validation, RTL Arabic PDF report generation, and a dedicated Web Admin Control Center.",
+      ar: "تم تطوير التطبيق بـ Flutter و Dart باستخدام نمط BLoC وطبقات Repository منظمة، مع تكامل مع Firebase وقاعدة بيانات Supabase PostgreSQL المزودة بقواعد أمان RLS ودوال Edge Functions لتشغيل الترقية السنوية الآلية في أول سبتمبر دون تكرار. يتضمن النظام فحص الرقم القومي المصري وأرقام الهواتف، توليد تقارير PDF عربية، ولوحة تحكم ويب مركزية."
+    },
+    features: {
+      en: [
+        "Unified permanent person record supporting multiple independent family memberships without duplication.",
+        "Automatic family name inheritance on marriage with strict per-church manual family numbering.",
+        "Mandatory post-preparatory educational track verification and priest-verified graduation/employment status.",
+        "Idempotent September 1st automated annual academic progression scheduler via Edge Functions.",
+        "Centralized Web Admin Dashboard for diocese/church management, priest approvals, and audit logging.",
+        "Egyptian National ID and phone validation plus printable Arabic family & student PDF reports."
+      ],
+      ar: [
+        "كينونة موحدة ودائمة للشخص تدعم الانتماء لعدة أسر دون أي تكرار في قاعدة البيانات.",
+        "توريث تلقائي لاسم العائلة عند زواج الأبناء مع ترقيم يدوي مستقل ومنع التكرار داخل الكنيسة.",
+        "محطة تحقق إلزامية بعد المرحلة الإعدادية وتوثيق التخرج والوظيفة بواسطة الكاهن.",
+        "ترقية دراسية سنوية آلية في أول سبتمبر بصورة غير متكررة (Idempotent) عبر Edge Functions.",
+        "لوحة إدارة ورقابة مركزية على الويب لإدارة الكنائس واعتماد الكهنة وسجل التدقيق.",
+        "التحقق من الرقم القومي المصري وأرقام الهواتف وتوليد تقارير PDF عربية جاهزة للطباعة."
+      ]
+    },
+    technologies: ["Flutter", "Dart", "BLoC", "Supabase", "PostgreSQL RLS", "Firebase", "Edge Functions", "PDF Generation"]
+  },
   "educational-platform": {
     id: "educational-platform",
     title: "Educational Platform",

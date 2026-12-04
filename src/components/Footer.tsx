@@ -1,94 +1,185 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Mail, MapPin } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin, FacebookIcon as Facebook, InstagramIcon as Instagram } from "@/components/Icons";
+import { Mail, MapPin, Smartphone } from "lucide-react";
+import {
+  GithubIcon as Github,
+  LinkedinIcon as Linkedin,
+  FacebookIcon as Facebook,
+  InstagramIcon as Instagram,
+} from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
+
+const FLOATING_CHIPS = [
+  { text: "Next.js", top: "16%", left: "7%", delay: "0s" },
+  { text: "Flutter", top: "20%", right: "8%", delay: "-1.5s" },
+  { text: "Docker", bottom: "20%", left: "10%", delay: "-2.5s" },
+  { text: "Kubernetes", bottom: "18%", right: "9%", delay: "-3.4s" },
+];
 
 export default function Footer() {
   const { t } = useLanguage();
-  return (
-    <footer className="relative border-t border-white/10 bg-black pt-16 pb-8 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-blue-900/10 via-black to-black -z-10" />
 
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <div className="lg:col-span-2">
-            <h3 className="text-2xl font-bold text-white mb-4">{t.hero.name}</h3>
-            <p className="text-gray-400 max-w-sm mb-6">
-              {t.footer.desc}
-            </p>
-            <div className="flex gap-4">
-              <motion.a target="_blank" rel="noopener noreferrer" whileHover={{ y: -3 }} href="https://www.linkedin.com/in/keryakos-alkis/" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
-                <Linkedin className="w-5 h-5" />
-              </motion.a>
-              <motion.a target="_blank" rel="noopener noreferrer" whileHover={{ y: -3 }} href="https://github.com/keryakosALKOMOS" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
-                <Github className="w-5 h-5" />
-              </motion.a>
-              <motion.a target="_blank" rel="noopener noreferrer" whileHover={{ y: -3 }} href="https://www.facebook.com/profile.php?id=100005073047721" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
-                <Facebook className="w-5 h-5" />
-              </motion.a>
-              <motion.a target="_blank" rel="noopener noreferrer" whileHover={{ y: -3 }} href="https://www.instagram.com/kero._._alkomos/" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
-                <Instagram className="w-5 h-5" />
-              </motion.a>
-              <motion.a target="_blank" rel="noopener noreferrer" whileHover={{ y: -3 }} href="mailto:kerooegypt2030@gmail.com" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
-                <Mail className="w-5 h-5" />
-              </motion.a>
+  const socialLinks = [
+    { icon: Linkedin, href: "https://www.linkedin.com/in/keryakos-alkis/", label: "LinkedIn" },
+    { icon: Github, href: "https://github.com/keryakosALKOMOS", label: "GitHub" },
+    { icon: Facebook, href: "https://www.facebook.com/profile.php?id=100005073047721", label: "Facebook" },
+    { icon: Instagram, href: "https://www.instagram.com/kero._._alkomos/", label: "Instagram" },
+    { icon: Mail, href: "mailto:kerooegypt2030@gmail.com", label: "Email" },
+  ];
+
+  return (
+    <>
+      {/* Bold Finale CTA Sheet */}
+      <section
+        id="contact"
+        className="sheet-curve bg-[#2563EB] text-white py-28 md:py-36 px-6 overflow-hidden relative z-[60]"
+      >
+        <div
+          aria-hidden="true"
+          className="watermark-text absolute inset-x-0 top-10 text-center text-[17vw]"
+          style={{ WebkitTextStroke: "2px rgba(255,255,255,0.14)" }}
+        >
+          CONTACT
+        </div>
+
+        {/* Floating Badges */}
+        <div className="hidden md:block pointer-events-none">
+          {FLOATING_CHIPS.map((chip) => (
+            <span
+              key={chip.text}
+              style={{
+                top: chip.top,
+                bottom: chip.bottom,
+                left: chip.left,
+                right: chip.right,
+                animationDelay: chip.delay,
+              }}
+              className="float-gentle absolute px-4 py-2 rounded-2xl bg-[#0B0F19] text-[#C8FF3D] border-2 border-white/25 font-mono text-xs font-bold shadow-[4px_4px_0_rgba(0,0,0,0.4)]"
+            >
+              {chip.text}
+            </span>
+          ))}
+        </div>
+
+        <div className="container mx-auto max-w-3xl text-center relative z-10">
+          <span className="inline-block px-4 py-1 rounded-full bg-[#0B0F19] text-[#C8FF3D] font-mono text-xs font-bold tracking-widest mb-6">
+            {t.cta.kicker}
+          </span>
+
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight mb-5">
+            {t.cta.title}{" "}
+            <span className="inline-block px-3 py-0.5 bg-[#C8FF3D] text-[#0B0F19] border-2 border-[#0B0F19] rounded-2xl shadow-[6px_6px_0_#0B0F19] rotate-1">
+              {t.cta.highlight}
+            </span>
+          </h2>
+
+          <p className="text-base sm:text-xl text-white/85 max-w-xl mx-auto mb-10 leading-relaxed">
+            {t.cta.subtitle}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+            <a
+              href="https://wa.me/201272964356"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tactile-btn tactile-btn-lime px-8 py-4 text-base"
+            >
+              <Smartphone className="w-5 h-5" />
+              {t.cta.whatsapp}
+            </a>
+            <a
+              href="mailto:kerooegypt2030@gmail.com"
+              className="tactile-btn tactile-btn-light px-8 py-4 text-base"
+            >
+              <Mail className="w-5 h-5" />
+              {t.cta.email}
+            </a>
+          </div>
+
+          <div className="flex justify-center items-center gap-3">
+            {socialLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                className="w-12 h-12 rounded-full bg-white text-[#0B0F19] border-2 border-[#0B0F19] shadow-[0_5px_0_#0B0F19] flex items-center justify-center hover:-translate-y-1 hover:bg-[#C8FF3D] transition-all"
+              >
+                <item.icon className="w-5 h-5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Compact Grounded Footer */}
+      <footer className="bg-[#0B0F19] text-[#F6F4EE] pt-14 pb-8 px-6 relative z-[70]">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+            <div>
+              <h3 className="text-2xl font-black text-white mb-3">{t.hero.name}</h3>
+              <p className="text-sm text-white/65 leading-relaxed max-w-sm">{t.footer.desc}</p>
+            </div>
+
+            <div>
+              <h4 className="font-mono text-xs font-bold tracking-widest text-[#C8FF3D] mb-4">
+                {t.footer.quickLinks}
+              </h4>
+              <ul className="space-y-2 text-sm text-white/75">
+                <li>
+                  <a href="#about" className="hover:text-[#C8FF3D] transition-colors">
+                    {t.footer.links[0]}
+                  </a>
+                </li>
+                <li>
+                  <a href="#projects" className="hover:text-[#C8FF3D] transition-colors">
+                    {t.footer.links[1]}
+                  </a>
+                </li>
+                <li>
+                  <a href="#experience" className="hover:text-[#C8FF3D] transition-colors">
+                    {t.footer.links[2]}
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:kerooegypt2030@gmail.com" className="hover:text-[#C8FF3D] transition-colors">
+                    {t.footer.links[3]}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-mono text-xs font-bold tracking-widest text-[#C8FF3D] mb-4">
+                {t.footer.contact}
+              </h4>
+              <ul className="space-y-2.5 text-sm text-white/75">
+                <li>
+                  <a
+                    href="mailto:kerooegypt2030@gmail.com"
+                    className="inline-flex items-center gap-2 hover:text-[#C8FF3D] transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    kerooegypt2030@gmail.com
+                  </a>
+                </li>
+                <li className="inline-flex items-center gap-2 text-white/55">
+                  <MapPin className="w-4 h-4" />
+                  Egypt
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div>
-            <h4 className="text-white font-bold mb-4">{t.footer.quickLinks}</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li><a href="/portofolio/#about" className="hover:text-white transition-colors">{t.footer.links[0]}</a></li>
-              <li><a href="/portofolio/#projects" className="hover:text-white transition-colors">{t.footer.links[1]}</a></li>
-              <li><a href="/portofolio/#experience" className="hover:text-white transition-colors">{t.footer.links[2]}</a></li>
-              <li><a href="mailto:kerooegypt2030@gmail.com" className="hover:text-white transition-colors">{t.footer.links[3]}</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white font-bold mb-4">{t.footer.contact}</h4>
-            <ul className="space-y-4 text-gray-400">
-              <li>
-                <a href="mailto:kerooegypt2030@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <Mail className="w-4 h-4" /> kerooegypt2030@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/keryakos-alkis/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <Linkedin className="w-4 h-4" /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/keryakosALKOMOS" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <Github className="w-4 h-4" /> GitHub
-                </a>
-              </li>
-              <li>
-                <a href="https://www.facebook.com/profile.php?id=100005073047721" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <Facebook className="w-4 h-4" /> Facebook
-                </a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/kero._._alkomos/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <Instagram className="w-4 h-4" /> Instagram
-                </a>
-              </li>
-              <li className="flex items-center gap-2 mt-4 text-gray-500">
-                <MapPin className="w-4 h-4" /> Egypt
-              </li>
-            </ul>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+            <p>
+              © {new Date().getFullYear()} {t.hero.name}. {t.footer.rights}
+            </p>
+            <span className="font-mono text-[#C8FF3D]">{t.footer.designedIn}</span>
           </div>
         </div>
-
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} {t.hero.name}. {t.footer.rights}</p>
-          <div className="flex gap-4">
-            <span>{t.footer.designedIn}</span>
-          </div>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

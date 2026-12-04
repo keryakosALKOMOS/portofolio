@@ -1,133 +1,252 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Terminal, Server, GitBranch, Box, Activity } from "lucide-react";
-import { useLanguage } from "@/i18n/LanguageContext";
 import { useEffect, useState } from "react";
+import { Activity, Box, GitBranch, GitCommit, GitPullRequest, Play, Server, Star, Terminal } from "lucide-react";
+import { GithubIcon as Github } from "@/components/Icons";
+import { useLanguage } from "@/i18n/LanguageContext";
 
-const logs = [
+const PIPELINE_LOGS = [
   "[OK] Initializing deployment pipeline...",
   "[OK] Fetching latest commit from main branch",
   "[OK] Building Docker image 'keryakos/portfolio:latest'",
   "[OK] Running unit tests: 42 passed, 0 failed",
-  "[OK] Pushing image to registry",
+  "[OK] Pushing image to container registry",
   "[OK] Applying Kubernetes manifests",
   "[OK] Scaling pods: 3/3 ready",
   "[OK] Updating Nginx reverse proxy configuration",
-  "[SUCCESS] Deployment completed successfully! 🚀",
+  "[SUCCESS] Deployment completed with zero downtime!",
 ];
 
 export default function DevOpsShowcase() {
   const { t } = useLanguage();
-  const [visibleLogs, setVisibleLogs] = useState<string[]>([]);
+  const [logCount, setLogCount] = useState(1);
+  const [runKey, setRunKey] = useState(0);
+  const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
-    let i = 0;
     const interval = setInterval(() => {
-      if (i < logs.length) {
-        setVisibleLogs((prev) => [...prev, logs[i]]);
-        i++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 800);
+      setLogCount((prev) => {
+        if (prev >= PIPELINE_LOGS.length) {
+          clearInterval(interval);
+          return prev;
+        }
+        const next = prev + 1;
+        if (next <= 3) setActiveStage(0);
+        else if (next <= 5) setActiveStage(1);
+        else setActiveStage(2);
+        return next;
+      });
+    }, 450);
+
     return () => clearInterval(interval);
-  }, []);
+  }, [runKey]);
+
+  const stages = [
+    {
+      icon: GitBranch,
+      title: "Version Control",
+      desc: "GitHub Actions triggers automated CI checks",
+      badge: "STEP 01",
+    },
+    {
+      icon: Box,
+      title: "Containerization",
+      desc: "Docker builds & verifies multi-stage image",
+      badge: "STEP 02",
+    },
+    {
+      icon: Server,
+      title: "Orchestration",
+      desc: "Kubernetes rolls out pods behind Nginx",
+      badge: "STEP 03",
+    },
+  ];
+
+  const stats = [
+    { icon: GitCommit, label: t.github.commits, value: "1,248+" },
+    { icon: GitPullRequest, label: t.github.prs, value: "86" },
+    { icon: Star, label: t.github.stars, value: "24" },
+  ];
 
   return (
-    <section className="py-32 relative bg-black overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/10 via-black to-black -z-10" />
+    <section
+      id="devops"
+      className="sheet-curve bg-[#E8EEFB] text-[#0B0F19] py-24 md:py-32 px-6 overflow-hidden z-50"
+    >
+      <div
+        aria-hidden="true"
+        className="watermark-text absolute top-8 inset-inline-end-0 text-[16vw] tracking-tight"
+      >
+        DEVOPS
+      </div>
 
-      <div className="container mx-auto px-6">
-        <div className="mb-16 text-center">
-          <motion.h2 
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-4 flex items-center justify-center gap-4"
+      <div className="container mx-auto max-w-6xl relative z-10">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="inline-block font-mono text-xs font-bold tracking-[0.22em] text-[#2563EB] mb-3">
+              {t.devops.kicker}
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black flex items-center gap-3">
+              <Activity className="w-9 h-9 text-[#2563EB]" />
+              <span>
+                {t.devops.title} <span className="text-[#2563EB]">{t.devops.subtitle}</span>
+              </span>
+            </h2>
+            <p className="text-base md:text-lg text-[#0B0F19]/70 mt-2">{t.devops.description}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setLogCount(1);
+              setActiveStage(0);
+              setRunKey((k) => k + 1);
+            }}
+            className="tactile-btn tactile-btn-lime px-6 py-3 text-sm shrink-0"
           >
-            <Activity className="w-10 h-10 text-blue-500" /> 
-            {t.devops.title} <span className="text-gradient">{t.devops.subtitle}</span>
-          </motion.h2>
-          <p className="text-gray-400">{t.devops.description}</p>
+            <Play className="w-4 h-4 fill-current" />
+            {t.devops.rerun}
+          </button>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Terminal Simulation */}
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="rounded-xl border border-white/10 bg-[#0a0a0a] shadow-2xl overflow-hidden"
-          >
-            <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/10">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500" />
-              <div className="w-3 h-3 rounded-full bg-green-500" />
-              <div className="ml-4 text-xs font-mono text-gray-500 flex items-center gap-2">
-                <Terminal className="w-3 h-3" /> {t.devops.terminalTitle}
+        {/* Terminal + Stages */}
+        <div className="grid lg:grid-cols-12 gap-8 items-stretch mb-12">
+          {/* Interactive Terminal */}
+          <div className="lg:col-span-7 rounded-3xl bg-[#0B0F19] text-[#F6F4EE] border-3 border-[#0B0F19] shadow-[8px_8px_0_#2563EB] overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-[#141B2D] border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-[#FF5A36]" />
+                <span className="w-3 h-3 rounded-full bg-[#C8FF3D]" />
+                <span className="w-3 h-3 rounded-full bg-[#2563EB]" />
               </div>
+              <span className="font-mono text-xs text-white/75 flex items-center gap-2">
+                <Terminal className="w-3.5 h-3.5 text-[#C8FF3D]" />
+                {t.devops.terminalTitle}
+              </span>
             </div>
-            <div className="p-6 font-mono text-sm h-[300px] overflow-y-auto custom-scrollbar flex flex-col gap-2">
-              <div className="text-green-400">$ ./deploy.sh --env production</div>
-              {visibleLogs.map((log, i) => (
-                <motion.div 
-                  key={i} 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={`${log?.includes('SUCCESS') ? 'text-blue-400 font-bold mt-4' : 'text-gray-300'}`}
+
+            <div
+              className="p-6 font-mono text-xs sm:text-sm space-y-2 flex-1 min-h-[270px]"
+              style={{ direction: "ltr" }}
+            >
+              <div className="text-[#C8FF3D] font-bold">$ ./deploy.sh --env production</div>
+              {PIPELINE_LOGS.slice(0, logCount).map((log, idx) => (
+                <div
+                  key={`${runKey}-${idx}`}
+                  className={
+                    log.includes("SUCCESS")
+                      ? "text-[#C8FF3D] font-bold pt-2"
+                      : "text-white/80"
+                  }
                 >
                   {log}
-                </motion.div>
+                </div>
               ))}
-              {visibleLogs.length < logs.length && (
-                <motion.div 
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ repeat: Infinity, duration: 0.8 }}
-                  className="w-2 h-4 bg-white/50 inline-block mt-2"
-                />
+              {logCount < PIPELINE_LOGS.length && (
+                <span className="inline-block w-2.5 h-4 bg-[#C8FF3D] animate-pulse" />
               )}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Animated Pipeline Nodes */}
-          <div className="relative h-[400px] flex flex-col justify-between">
-            {/* Connecting Line */}
-            <div className="absolute left-[27px] top-8 bottom-8 w-[2px] bg-white/10 -z-10" />
-            <motion.div 
-              className="absolute left-[27px] top-8 bottom-8 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-green-500 origin-top"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 4, ease: "linear" }}
-            />
+          {/* Pipeline Stages */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            {stages.map((stage, idx) => {
+              const isActive = activeStage === idx;
+              return (
+                <button
+                  key={stage.title}
+                  type="button"
+                  onClick={() => setActiveStage(idx)}
+                  className={`w-full text-start p-5 rounded-3xl border-2 border-[#0B0F19] transition-all cursor-pointer flex items-center gap-4 ${
+                    isActive
+                      ? "bg-[#2563EB] text-white shadow-[6px_6px_0_#0B0F19] -translate-y-0.5"
+                      : "bg-white text-[#0B0F19] shadow-[4px_4px_0_#0B0F19] hover:bg-[#F6F4EE]"
+                  }`}
+                >
+                  <div
+                    className={`w-12 h-12 rounded-2xl border-2 border-[#0B0F19] flex items-center justify-center shrink-0 ${
+                      isActive ? "bg-[#C8FF3D] text-[#0B0F19]" : "bg-[#E8EEFB] text-[#2563EB]"
+                    }`}
+                  >
+                    <stage.icon className="w-6 h-6" />
+                  </div>
+                  <div className="flex-1">
+                    <span
+                      className={`font-mono text-[10px] font-bold ${
+                        isActive ? "text-[#C8FF3D]" : "text-[#2563EB]"
+                      }`}
+                    >
+                      {stage.badge}
+                    </span>
+                    <h3 className="text-lg font-black leading-tight">{stage.title}</h3>
+                    <p
+                      className={`text-xs sm:text-sm ${
+                        isActive ? "text-white/85" : "text-[#0B0F19]/70"
+                      }`}
+                    >
+                      {stage.desc}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-            {[
-              { icon: GitBranch, title: "Version Control", desc: "GitHub Actions triggers build", color: "text-purple-400", bg: "bg-purple-500/20" },
-              { icon: Box, title: "Containerization", desc: "Docker builds the image", color: "text-blue-400", bg: "bg-blue-500/20" },
-              { icon: Server, title: "Orchestration", desc: "Kubernetes manages pods", color: "text-green-400", bg: "bg-green-500/20" }
-            ].map((node, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 1.2, duration: 0.5 }}
-                className="flex items-center gap-6"
-              >
-                <div className={`w-14 h-14 rounded-full ${node.bg} border border-white/10 flex items-center justify-center relative z-10 glassmorphism`}>
-                  <node.icon className={`w-6 h-6 ${node.color}`} />
-                  <motion.div 
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
-                    transition={{ repeat: Infinity, duration: 2 }}
-                    className={`absolute inset-0 rounded-full border border-${node.color.split('-')[1]}-500/50`}
-                  />
+        {/* GitHub Activity Telemetry Card */}
+        <div className="rounded-3xl bg-white border-2 border-[#0B0F19] shadow-[8px_8px_0_#0B0F19] p-6 md:p-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-[#0B0F19] text-[#C8FF3D] flex items-center justify-center">
+                <Github className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black">
+                  {t.github.title} {t.github.subtitle}
+                </h3>
+                <p className="font-mono text-xs text-[#0B0F19]/60">{t.github.contributions}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="px-3.5 py-2.5 rounded-2xl bg-[#F6F4EE] border border-[#0B0F19]/20 text-center"
+                >
+                  <p className="font-display text-lg sm:text-xl font-black text-[#0B0F19]">
+                    {stat.value}
+                  </p>
+                  <p className="text-[11px] font-bold text-[#0B0F19]/65">{stat.label}</p>
                 </div>
-                <div className="flex-1 p-4 rounded-xl glassmorphism border border-white/5 bg-white/[0.02]">
-                  <h4 className="text-lg font-bold text-white">{node.title}</h4>
-                  <p className="text-sm text-gray-400">{node.desc}</p>
-                </div>
-              </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className="flex gap-1 overflow-x-auto custom-scrollbar pb-2"
+            style={{ direction: "ltr" }}
+          >
+            {Array.from({ length: 52 }).map((_, week) => (
+              <div key={week} className="flex flex-col gap-1 shrink-0">
+                {Array.from({ length: 7 }).map((_, day) => {
+                  const seed = Math.sin(week * 7 + day + 1) * 10000;
+                  const intensity = seed - Math.floor(seed);
+                  let cellBg = "bg-[#E8EEFB]";
+                  if (intensity > 0.82) cellBg = "bg-[#2563EB]";
+                  else if (intensity > 0.62) cellBg = "bg-[#3B82F6]";
+                  else if (intensity > 0.42) cellBg = "bg-[#93C5FD]";
+                  else if (intensity > 0.22) cellBg = "bg-[#C8FF3D]";
+
+                  return (
+                    <div
+                      key={day}
+                      className={`w-3 h-3 rounded-[3px] ${cellBg} transition-transform hover:scale-125`}
+                    />
+                  );
+                })}
+              </div>
             ))}
           </div>
         </div>

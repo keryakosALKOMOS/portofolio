@@ -1,130 +1,230 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Mail, Download, ArrowRight, Smartphone } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin, FacebookIcon as Facebook, InstagramIcon as Instagram } from "@/components/Icons";
+import { ArrowDownRight, Download, Mail, Smartphone, Terminal } from "lucide-react";
+import {
+  GithubIcon as Github,
+  LinkedinIcon as Linkedin,
+  FacebookIcon as Facebook,
+  InstagramIcon as Instagram,
+} from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+const FLOATING_BADGES = [
+  { label: "Next.js", tag: "WEB", x: "6%", y: "18%", depth: 36, delay: "0s", accent: "bg-[#C8FF3D] text-[#0B0F19]" },
+  { label: "Flutter", tag: "APP", x: "83%", y: "16%", depth: 50, delay: "-1.8s", accent: "bg-[#2563EB] text-white" },
+  { label: "Docker", tag: "OPS", x: "4%", y: "66%", depth: 28, delay: "-3.1s", accent: "bg-[#0B0F19] text-[#C8FF3D]" },
+  { label: "K8s", tag: "CLOUD", x: "86%", y: "64%", depth: 44, delay: "-2.4s", accent: "bg-[#FF5A36] text-white" },
+];
 
 export default function Hero() {
   const { t } = useLanguage();
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduced) return;
+
+    const handleMove = (e: MouseEvent) => {
+      if (!stageRef.current) return;
+      const mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const my = (e.clientY / window.innerHeight - 0.5) * 2;
+      stageRef.current.style.setProperty("--mx", mx.toFixed(3));
+      stageRef.current.style.setProperty("--my", my.toFixed(3));
+    };
+
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMove);
+  }, []);
+
+  const scrollToProjects = () => {
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-black to-black -z-10" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] -z-10" />
-      <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-purple-600/20 rounded-full blur-[100px] -z-10" />
-      
-      <div className="container mx-auto px-6 relative z-10 flex flex-col-reverse lg:flex-row items-center gap-12">
-        <motion.div 
-          className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glassmorphism mb-6 border border-white/10"
+    <section
+      id="hero"
+      ref={stageRef}
+      className="relative min-h-screen flex items-center pt-28 pb-24 px-6 overflow-hidden bg-[#F6F4EE]/85"
+      style={{ perspective: "1300px" }}
+    >
+      {/* Massive Outlined Watermark */}
+      <div
+        aria-hidden="true"
+        className="watermark-text absolute inset-x-0 bottom-8 text-center text-[19vw] md:text-[15vw] tracking-tighter z-0"
+      >
+        ENGINEER
+      </div>
+
+      {/* Floating 3D Parallax Stack Chips (desktop) */}
+      <div className="hidden lg:block absolute inset-0 pointer-events-none z-10">
+        {FLOATING_BADGES.map((badge) => (
+          <div
+            key={badge.label}
+            className="absolute transition-transform duration-150 ease-out"
+            style={{
+              left: badge.x,
+              top: badge.y,
+              transform: `translate3d(calc(var(--mx, 0) * ${badge.depth}px), calc(var(--my, 0) * ${badge.depth}px), 0)`,
+            }}
           >
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-sm font-medium tracking-wider text-gray-300">{t.hero.availableForWork}</span>
-          </motion.div>
-
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight">
-            {t.hero.hi} <br />
-            <span className="text-gradient-accent">{t.hero.name}</span>
-          </h1>
-          
-          <div className="h-12 mb-6">
-            {/* Simple typing effect simulation with CSS or Framer */}
-            <motion.p 
-              className="text-xl md:text-2xl font-mono text-gray-400"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
+            <div
+              className="float-gentle px-4 py-3 rounded-2xl bg-white border-2 border-[#0B0F19] shadow-[6px_6px_0_#0B0F19] flex items-center gap-2.5"
+              style={{ animationDelay: badge.delay }}
             >
-              {t.hero.roles}
-            </motion.p>
-          </div>
-
-          <p className="text-lg md:text-xl text-gray-400 max-w-xl mb-10 leading-relaxed">
-            {t.hero.quote}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-full bg-white text-black font-semibold flex items-center gap-2 hover:bg-gray-200 transition-colors"
-            >
-              {t.hero.viewProjects} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </motion.button>
-            <motion.a 
-              href="/portofolio/cv/Keryakos_Alkis_CV.pdf"
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-full glassmorphism font-semibold flex items-center gap-2 hover:bg-white/10 transition-colors"
-            >
-              <Download className="w-4 h-4" /> {t.hero.downloadCV}
-            </motion.a>
-          </div>
-
-          <div className="flex items-center gap-6">
-            {[
-              { icon: Linkedin, href: "https://www.linkedin.com/in/keryakos-alkis/" },
-              { icon: Github, href: "https://github.com/keryakosALKOMOS" },
-              { icon: Mail, href: "mailto:kerooegypt2030@gmail.com" },
-              { icon: Smartphone, href: "https://wa.me/201272964356" },
-              { icon: Facebook, href: "https://www.facebook.com/profile.php?id=100005073047721" },
-              { icon: Instagram, href: "https://www.instagram.com/kero._._alkomos/" },
-            ].map((social, i) => (
-              <motion.a
-                key={i}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -5, color: "#fff" }}
-                className="text-gray-500 hover:text-white transition-colors"
-              >
-                <social.icon className="w-6 h-6" />
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div 
-          className="flex-1 flex justify-center lg:justify-end"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-        >
-          <div className="relative w-72 h-72 md:w-96 md:h-96">
-            <motion.div 
-              animate={{ rotate: 360 }} 
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 rounded-full border-2 border-dashed border-blue-500/30"
-            />
-            <motion.div 
-              animate={{ rotate: -360 }} 
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-4 rounded-full border-2 border-purple-500/30"
-            />
-            <div className="absolute inset-8 rounded-full overflow-hidden border-4 border-white/10 bg-gray-900 z-0">
-              {/* Fallback image if /profile/profile.jpg fails */}
-              <img 
-                src="/portofolio/profile/profile.jpg" 
-                alt="Keryakos Alkis" 
-                className="w-full h-full object-cover relative z-10"
-              />
+              <span className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-bold ${badge.accent}`}>
+                {badge.tag}
+              </span>
+              <span className="font-display font-bold text-sm text-[#0B0F19]">{badge.label}</span>
             </div>
           </div>
-        </motion.div>
+        ))}
+      </div>
+
+      <div className="container mx-auto max-w-6xl relative z-20">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Left / Text Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start"
+          >
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0B0F19] text-[#F6F4EE] text-xs font-bold tracking-wide mb-6 shadow-[4px_4px_0_#2563EB]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF3D] animate-pulse" />
+              <span>{t.hero.availableForWork}</span>
+              <span className="text-white/40">|</span>
+              <span className="font-mono text-[#C8FF3D]">{t.hero.statusTag}</span>
+            </div>
+
+            <p className="font-mono text-sm font-bold text-[#2563EB] mb-2">
+              {t.hero.hi} {t.hero.name}
+            </p>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.12] text-[#0B0F19] mb-6">
+              {t.hero.headlineLead}{" "}
+              <span className="inline-block px-3 py-0.5 bg-[#C8FF3D] border-2 border-[#0B0F19] rounded-2xl shadow-[5px_5px_0_#0B0F19] -rotate-1">
+                {t.hero.headlineHighlight}
+              </span>{" "}
+              {t.hero.headlineTail}
+            </h1>
+
+            <p className="font-mono text-sm sm:text-base font-bold text-[#0B0F19]/80 mb-3">
+              {t.hero.roles}
+            </p>
+
+            <p className="text-base sm:text-lg text-[#0B0F19]/70 max-w-xl mb-8 leading-relaxed">
+              {t.hero.quote}
+            </p>
+
+            {/* Tactile CTA Row */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-9">
+              <button
+                onClick={scrollToProjects}
+                className="tactile-btn tactile-btn-primary px-7 py-3.5 text-base"
+              >
+                {t.hero.viewProjects}
+                <ArrowDownRight className="w-5 h-5 rtl:rotate-90" />
+              </button>
+
+              <a
+                href="/portofolio/cv/Keryakos_Alkis_CV.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tactile-btn tactile-btn-light px-7 py-3.5 text-base"
+              >
+                <Download className="w-4 h-4" />
+                {t.hero.downloadCV}
+              </a>
+            </div>
+
+            {/* Social Pills */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              {[
+                { icon: Linkedin, href: "https://www.linkedin.com/in/keryakos-alkis/", label: "LinkedIn" },
+                { icon: Github, href: "https://github.com/keryakosALKOMOS", label: "GitHub" },
+                { icon: Mail, href: "mailto:kerooegypt2030@gmail.com", label: "Email" },
+                { icon: Smartphone, href: "https://wa.me/201272964356", label: "WhatsApp" },
+                { icon: Facebook, href: "https://www.facebook.com/profile.php?id=100005073047721", label: "Facebook" },
+                { icon: Instagram, href: "https://www.instagram.com/kero._._alkomos/", label: "Instagram" },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-11 h-11 rounded-full bg-white border-2 border-[#0B0F19] shadow-[3px_3px_0_#0B0F19] flex items-center justify-center text-[#0B0F19] hover:-translate-y-1 hover:bg-[#2563EB] hover:text-white transition-all"
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right / Architectural Portrait + Floating Preview Window */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="lg:col-span-5 flex justify-center"
+          >
+            <div
+              className="relative w-[280px] sm:w-[330px] pb-10 transition-transform duration-150 ease-out"
+              style={{
+                transform:
+                  "rotateX(calc(var(--my, 0) * -6deg)) rotateY(calc(var(--mx, 0) * 8deg))",
+                transformStyle: "preserve-3d",
+              }}
+            >
+              {/* Decorative Back Accent Card */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 translate-x-3 translate-y-3 rounded-t-[160px] rounded-b-[32px] bg-[#2563EB] border-2 border-[#0B0F19]"
+              />
+
+              {/* Arched Portrait Frame */}
+              <div className="relative aspect-[4/5] rounded-t-[160px] rounded-b-[28px] overflow-hidden border-4 border-[#0B0F19] bg-[#0B0F19] shadow-[0_24px_50px_rgba(11,15,25,0.22)]">
+                <img
+                  src="/portofolio/profile/profile.jpg"
+                  alt="Keryakos Alkis Felopater"
+                  className="w-full h-full object-cover object-top"
+                />
+                <div className="absolute top-5 inset-x-0 flex justify-center">
+                  <span className="px-3 py-1 rounded-full bg-[#0B0F19]/85 backdrop-blur-sm text-[#C8FF3D] font-mono text-[11px] font-bold border border-white/20">
+                    &lt;Fullstack + DevOps /&gt;
+                  </span>
+                </div>
+              </div>
+
+              {/* Overlapping Tilted Mini Browser Preview */}
+              <a
+                href="#projects"
+                className="block absolute -bottom-2 -end-4 sm:-end-10 w-[205px] rounded-2xl bg-white border-2 border-[#0B0F19] shadow-[8px_8px_0_#0B0F19] overflow-hidden -rotate-3 hover:rotate-0 hover:scale-105 transition-transform"
+              >
+                <div className="h-6 bg-[#0B0F19] px-2.5 flex items-center justify-between">
+                  <div className="flex gap-1">
+                    <span className="w-2 h-2 rounded-full bg-[#FF5A36]" />
+                    <span className="w-2 h-2 rounded-full bg-[#C8FF3D]" />
+                    <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+                  </div>
+                  <span className="font-mono text-[9px] text-white/80 flex items-center gap-1">
+                    <Terminal className="w-2.5 h-2.5 text-[#C8FF3D]" />
+                    {t.hero.featuredLabel}
+                  </span>
+                </div>
+                <img
+                  src="/portofolio/projects/al-mustashar/01-dashboard.png"
+                  alt="Al-Mustashar Wood ERP preview"
+                  className="w-full h-24 object-cover object-top"
+                />
+              </a>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

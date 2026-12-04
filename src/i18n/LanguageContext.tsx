@@ -1,9 +1,9 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from "react";
 import { translations } from "./translations";
 
-type Language = "en" | "ar";
+export type Language = "en" | "ar";
 type Translations = typeof translations.en;
 
 interface LanguageContextProps {
@@ -14,43 +14,45 @@ interface LanguageContextProps {
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
+const LANG_EVENT = "portfolio-lang-change";
 
-  useEffect(() => {
-    setMounted(true);
-    const savedLang = localStorage.getItem("lang") as Language;
-    if (savedLang === "en" || savedLang === "ar") {
-      setLanguage(savedLang);
-    }
-  }, []);
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LANG_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LANG_EVENT, callback);
+  };
+}
+
+function getSnapshot(): Language {
+  const saved = window.localStorage.getItem("lang");
+  return saved === "ar" ? "ar" : "en";
+}
+
+function getServerSnapshot(): Language {
+  return "en";
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const language = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = language;
-    localStorage.setItem("lang", language);
   }, [language]);
 
   const toggleLanguage = () => {
-    setLanguage((prev) => (prev === "en" ? "ar" : "en"));
+    const next: Language = language === "en" ? "ar" : "en";
+    window.localStorage.setItem("lang", next);
+    window.dispatchEvent(new Event(LANG_EVENT));
   };
 
   const t = translations[language] || translations.en;
 
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
   return (
     <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
       {children}
-      <button
-        onClick={toggleLanguage}
-        className="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full glassmorphism border-2 border-white/20 bg-black/50 backdrop-blur-md flex items-center justify-center text-white font-bold text-lg hover:scale-110 transition-transform shadow-2xl"
-      >
-        {language === "en" ? "ع" : "EN"}
-      </button>
     </LanguageContext.Provider>
   );
 }
@@ -58,8 +60,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context) {
-    // Return English by default if used outside provider (e.g. during SSR before hydration)
-    return { language: "en", toggleLanguage: () => {}, t: translations.en };
+    return { language: "en" as Language, toggleLanguage: () => {}, t: translations.en };
   }
   return context;
 }

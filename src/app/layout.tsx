@@ -1,22 +1,31 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Cairo, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "600", "700", "900"],
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["500", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Keryakos Alkis Felopater | Fullstack Developer & DevOps Engineer",
-  description: "Futuristic personal portfolio of Keryakos Alkis Felopater, showcasing scalable applications, cloud infrastructure, and premium digital experiences.",
+  title: "Keryakos Alkis Felopater | Fullstack, Flutter & DevOps Engineer",
+  description:
+    "Interactive portfolio of Keryakos Alkis Felopater — Fullstack Web Developer, Flutter Mobile Engineer, and Cloud/DevOps Architect.",
 };
 
 export default function RootLayout({
@@ -25,14 +34,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} antialiased bg-black text-white selection:bg-blue-500/30 selection:text-blue-200`}
+        className={`${cairo.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-[#F6F4EE] text-[#0B0F19] selection:bg-[#C8FF3D] selection:text-[#0B0F19]`}
       >
         <LenisProvider>
-          <LanguageProvider>
-            {children}
-          </LanguageProvider>
+          <LanguageProvider>{children}</LanguageProvider>
         </LenisProvider>
       </body>
     </html>

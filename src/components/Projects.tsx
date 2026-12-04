@@ -1,167 +1,500 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Grid,
+  Layers,
+  Terminal,
+  X,
+} from "lucide-react";
 import { GithubIcon as Github } from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
-import Link from "next/link";
 import { projectsData } from "@/data/projectsData";
 
-const colors = [
-  "from-blue-500/20 to-indigo-900/20",
-  "from-pink-500/20 to-rose-900/20",
-  "from-purple-500/20 to-fuchsia-900/20",
-  "from-teal-500/20 to-cyan-900/20",
-  "from-green-500/20 to-emerald-900/20",
-  "from-orange-500/20 to-red-900/20",
-  "from-cyan-500/20 to-blue-900/20",
-  "from-indigo-500/20 to-violet-900/20",
-  "from-fuchsia-500/20 to-pink-900/20",
-  "from-rose-500/20 to-orange-900/20",
-  "from-emerald-500/20 to-teal-900/20"
-];
+const PROJECT_COVERS: Record<string, string> = {
+  "al-mustashar": "/portofolio/projects/al-mustashar/01-dashboard.png",
+  re3aya: "/portofolio/projects/re3aya/02-admin-dashboard.png",
+  "educational-platform": "/portofolio/projects/educational-platform/Screenshot 2026-09-10 101949.png",
+  dokran: "/portofolio/projects/dokran/1786542110187.jpg",
+  "healing-touch": "/portofolio/projects/healing-touch/1786540846909.jpg",
+  elda7e7: "/portofolio/projects/elda7e7/Screenshot 2026-09-09 182854.png",
+  "coffee-shop": "/portofolio/projects/coffee-shop/Screenshot 2026-09-09 182219.png",
+  "chicko-web": "/portofolio/projects/chicko-web/Screenshot 2026-09-09 181145.png",
+};
 
-const fallbackTechStacks = [
-  ["Next.js", "Node.js", "PostgreSQL"],
-  ["Flutter", "Node.js", "Firebase"],
-  ["Flutter", "Firebase", "ML"],
-  ["Docker", "Prometheus", "Grafana", "Node.js"],
-  ["Flutter", "Dart", "Local DB"],
-  ["Docker", "Jenkins", "GitHub Actions"],
-  ["Kubernetes", "Nginx", "Linux"]
-];
+const EXTRA_METADATA: Record<
+  string,
+  { tech: string[]; codeLink?: string; liveLink?: string; badgeColor: string }
+> = {
+  "Sugar Mate": {
+    tech: ["Flutter", "Firebase", "Machine Learning"],
+    codeLink: "https://github.com/beshoyArmia/Sugar_Mate",
+    badgeColor: "bg-[#FF5A36] text-white",
+  },
+  "URL Shortener & Monitoring": {
+    tech: ["Docker", "Prometheus", "Grafana", "Node.js"],
+    codeLink: "https://github.com/keryakosALKOMOS/URL_Shortener_v1",
+    badgeColor: "bg-[#C8FF3D] text-[#0B0F19]",
+  },
+  "Budget App": {
+    tech: ["Flutter", "Dart", "SQLite"],
+    badgeColor: "bg-[#38BDF8] text-[#0B0F19]",
+  },
+  "DevOps CI/CD Pipeline": {
+    tech: ["Docker", "Jenkins", "GitHub Actions"],
+    badgeColor: "bg-[#C8FF3D] text-[#0B0F19]",
+  },
+  "Kubernetes Deployment": {
+    tech: ["Kubernetes", "Nginx", "Linux"],
+    badgeColor: "bg-[#A78BFA] text-[#0B0F19]",
+  },
+};
 
-const fallbackCodeLinks = [
-  "https://github.com/keryakosALKOMOS/educational-platform",
-  "https://github.com/keryakosalkomos-rgb/DOKRAN.store",
-  "https://github.com/beshoyArmia/Sugar_Mate",
-  "https://github.com/keryakosALKOMOS/URL_Shortener_v1",
-  "", "", ""
-];
-
-const fallbackLiveLinks = [
-  "",
-  "https://dokranstore-production.up.railway.app",
-  "", "", "", "", ""
-];
-
-
-function ProjectCard({ project, index, isAr }: { project: any; index: number; isAr: boolean }) {
-  let mouseX = useMotionValue(0);
-  let mouseY = useMotionValue(0);
-
-  function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
-    let { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
-  const pd = project.id ? projectsData[project.id as string] : null;
-  const tech = pd?.technologies || fallbackTechStacks[index] || [];
-  const codeLink = pd?.codeLink || fallbackCodeLinks[index] || "";
-  const liveLink = pd?.liveLink || fallbackLiveLinks[index] || "";
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative rounded-2xl border border-white/10 bg-black/50 p-8 glassmorphism overflow-hidden flex flex-col"
-      onMouseMove={handleMouseMove}
-    >
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              600px circle at ${mouseX}px ${mouseY}px,
-              rgba(255,255,255,0.1),
-              transparent 80%
-            )
-          `,
-        }}
-      />
-      <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10`} />
-      
-      <div className="flex flex-col h-full z-10 relative">
-        <div className="text-xs font-mono text-blue-400 mb-2">{project.role}</div>
-        <h3 className="text-2xl font-bold text-white mb-4">{project.title}</h3>
-        <p className="text-gray-400 mb-6 flex-1">{project.desc}</p>
-        
-        <div className="flex flex-wrap gap-2 mb-6">
-          {tech.map((t: string, i: number) => (
-            <span key={i} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-          <div className="flex gap-4">
-            {codeLink && (
-              <a href={codeLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-white hover:text-blue-400 transition-colors">
-                <Github className="w-4 h-4" /> {project.tCode}
-              </a>
-            )}
-            {liveLink && (
-              <a href={liveLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-white hover:text-purple-400 transition-colors">
-                <ExternalLink className="w-4 h-4" /> {project.tLive}
-              </a>
-            )}
-          </div>
-
-          {project.id && (
-            <Link 
-              href={`/projects/${project.id}`}
-              className="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors group/link"
-            >
-              {isAr ? "تفاصيل المشروع" : "View Details"}
-              <ArrowRight className={`w-4 h-4 transition-transform group-hover/link:translate-x-1 ${isAr ? 'rotate-180 group-hover/link:-translate-x-1 group-hover/link:translate-x-0' : ''}`} />
-            </Link>
-          )}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+type FilterKey = "all" | "fullstack" | "mobile" | "devops";
 
 export default function Projects() {
   const { t, language } = useLanguage();
+  const isAr = language === "ar";
+
+  const [filter, setFilter] = useState<FilterKey>("all");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [showAllGrid, setShowAllGrid] = useState(false);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
+  const [compactViewport, setCompactViewport] = useState(false);
+
+  const dragStart = useRef<number | null>(null);
+  const dragDelta = useRef(0);
+
+  const enrichedProjects = useMemo(() => {
+    return t.projects.items.map((item) => {
+      const pd = item.id ? projectsData[item.id] : undefined;
+      const extra = EXTRA_METADATA[item.title];
+      return {
+        ...item,
+        cover: item.id ? PROJECT_COVERS[item.id] : undefined,
+        tech: pd?.technologies || extra?.tech || [],
+        codeLink: pd?.codeLink || extra?.codeLink || "",
+        liveLink: pd?.liveLink || extra?.liveLink || "",
+        badgeColor: extra?.badgeColor || "bg-[#C8FF3D] text-[#0B0F19]",
+      };
+    });
+  }, [t.projects.items]);
+
+  const filteredProjects = useMemo(() => {
+    if (filter === "all") return enrichedProjects;
+    return enrichedProjects.filter((p) => p.category === filter);
+  }, [enrichedProjects, filter]);
+
+  useEffect(() => {
+    const updateViewport = () => setCompactViewport(window.innerWidth < 768);
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+    return () => window.removeEventListener("resize", updateViewport);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalIndex(null);
+      if (modalIndex === null) {
+        if (e.key === "ArrowLeft") {
+          setCurrentIndex((prev) => Math.max(0, prev - 1));
+        } else if (e.key === "ArrowRight") {
+          setCurrentIndex((prev) => Math.min(filteredProjects.length - 1, prev + 1));
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [filteredProjects.length, modalIndex]);
+
+  const go = (delta: number) => {
+    setCurrentIndex((prev) =>
+      Math.max(0, Math.min(filteredProjects.length - 1, prev + delta))
+    );
+  };
+
+  const modalProject = modalIndex !== null ? filteredProjects[modalIndex] : null;
+
   return (
-    <section id="projects" className="py-32 relative">
-      <div className="container mx-auto px-6">
-        <div className="mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-4"
-          >
-            {t.projects.title} <span className="text-gradient">{t.projects.subtitle}</span>
-          </motion.h2>
-          <motion.div 
-            initial={{ opacity: 0, scaleX: 0 }}
-            whileInView={{ opacity: 1, scaleX: 1 }}
-            viewport={{ once: true }}
-            className="h-1 w-24 bg-gradient-to-r from-blue-500 to-purple-500 origin-left"
-          />
+    <section
+      id="projects"
+      className="sheet-curve bg-[#2563EB] text-white py-24 md:py-32 px-6 overflow-hidden z-20"
+    >
+      <div
+        aria-hidden="true"
+        className="watermark-text absolute top-6 inset-inline-end-0 text-[18vw] tracking-tight"
+        style={{ WebkitTextStroke: "2px rgba(255,255,255,0.14)" }}
+      >
+        WORK
+      </div>
+
+      <div className="container mx-auto max-w-6xl relative z-10">
+        {/* Header & Filters */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="inline-block font-mono text-xs font-bold tracking-[0.22em] text-[#C8FF3D] mb-3">
+              {t.projects.kicker}
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black">
+              {t.projects.title}{" "}
+              <span className="text-[#C8FF3D]">{t.projects.subtitle}</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(["all", "fullstack", "mobile", "devops"] as FilterKey[]).map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setFilter(key);
+                  setCurrentIndex(0);
+                }}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-black border-2 border-[#0B0F19] transition-all cursor-pointer ${filter === key
+                    ? "bg-[#C8FF3D] text-[#0B0F19] shadow-[3px_3px_0_#0B0F19]"
+                    : "bg-white/95 text-[#0B0F19] hover:bg-white"
+                  }`}
+              >
+                {t.projects.filters[key]}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {t.projects.items.map((item, index) => {
-            const project = {
-              ...item,
-              color: colors[index % colors.length],
-              tCode: t.projects.code,
-              tLive: t.projects.live
-            };
+        {/* 3D Coverflow Stage */}
+        <div
+          className="relative h-[470px] sm:h-[490px] my-4 select-none touch-pan-y"
+          style={{ perspective: "1500px", direction: "ltr" }}
+          onPointerDown={(e) => {
+            dragStart.current = e.clientX;
+            dragDelta.current = 0;
+          }}
+          onPointerMove={(e) => {
+            if (dragStart.current !== null) {
+              dragDelta.current = Math.max(
+                dragDelta.current,
+                Math.abs(e.clientX - dragStart.current)
+              );
+            }
+          }}
+          onPointerUp={(e) => {
+            if (dragStart.current !== null && dragDelta.current > 40) {
+              go(e.clientX < dragStart.current ? 1 : -1);
+            }
+            dragStart.current = null;
+          }}
+        >
+          {filteredProjects.map((project, idx) => {
+            const offset = idx - currentIndex;
+            const absOffset = Math.abs(offset);
+            const isCenter = offset === 0;
+            const hidden = absOffset > 3;
+
             return (
-              <ProjectCard key={index} project={project} index={index} isAr={language === 'ar'} />
-            )
+              <article
+                key={project.title}
+                onClick={() => {
+                  if (dragDelta.current > 40) return;
+                  if (isCenter) {
+                    setModalIndex(idx);
+                  } else {
+                    setCurrentIndex(idx);
+                  }
+                }}
+                style={{
+                  display: hidden ? "none" : "flex",
+                  transform: `translateX(${offset * (compactViewport ? 145 : 265)}px) translateZ(${isCenter ? 70 : -105
+                    }px) rotateY(${-Math.sign(offset) * 24}deg) scale(${isCenter ? 1 : Math.max(0.76, 1 - absOffset * 0.08)
+                    })`,
+                  opacity: Math.max(0.25, 1 - absOffset * 0.24),
+                  filter: isCenter ? "none" : `brightness(${1 - absOffset * 0.14})`,
+                  zIndex: 20 - absOffset,
+                  direction: isAr ? "rtl" : "ltr",
+                }}
+                className={`absolute left-1/2 top-0 -translate-x-1/2 w-[285px] sm:w-[360px] h-[440px] flex-col rounded-[26px] bg-[#F6F4EE] text-[#0B0F19] border-3 border-[#0B0F19] overflow-hidden cursor-pointer transition-all duration-500 ease-out ${isCenter
+                    ? "shadow-[10px_12px_0_#0B0F19,0_30px_60px_rgba(11,15,25,0.45)] ring-4 ring-[#C8FF3D]"
+                    : "shadow-[0_25px_45px_rgba(11,15,25,0.35)]"
+                  }`}
+              >
+                {/* Cover Preview */}
+                <div className="h-[205px] bg-[#0B0F19] relative overflow-hidden border-b-2 border-[#0B0F19]">
+                  {project.cover ? (
+                    <img
+                      src={project.cover}
+                      alt={project.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top pointer-events-none"
+                    />
+                  ) : (
+                    <div className="w-full h-full p-5 flex flex-col justify-between bg-gradient-to-br from-[#0B0F19] via-[#141B2D] to-[#1E3A8A] text-white">
+                      <div className="flex items-center justify-between">
+                        <Terminal className="w-6 h-6 text-[#C8FF3D]" />
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-[#C8FF3D]">
+                          {project.category.toUpperCase()}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-mono text-xs text-white/60 mb-1">
+                          $ architecture --inspect
+                        </p>
+                        <p className="font-display text-xl font-bold text-white leading-tight">
+                          {project.title}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                  <span
+                    className={`absolute top-3 inset-inline-start-3 px-3 py-1 rounded-full text-[11px] font-black border border-[#0B0F19] ${project.badgeColor}`}
+                  >
+                    {project.role}
+                  </span>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display text-xl font-black text-[#0B0F19] mb-1.5 line-clamp-1">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#0B0F19]/75 line-clamp-2 leading-relaxed">
+                      {project.desc}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 my-3">
+                    {project.tech.slice(0, 3).map((techName) => (
+                      <span
+                        key={techName}
+                        className="px-2.5 py-0.5 rounded-md bg-white border border-[#0B0F19]/20 font-mono text-[11px] font-bold text-[#0B0F19]"
+                      >
+                        {techName}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div
+                    className="flex items-center justify-between pt-2 border-t border-[#0B0F19]/10"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex items-center gap-3">
+                      {project.codeLink && (
+                        <a
+                          href={project.codeLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-black text-[#0B0F19] hover:text-[#2563EB]"
+                        >
+                          <Github className="w-4 h-4" />
+                          {t.projects.code}
+                        </a>
+                      )}
+                      {project.liveLink && (
+                        <a
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-black text-[#2563EB] hover:underline"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                          {t.projects.live}
+                        </a>
+                      )}
+                    </div>
+
+                    {project.id && (
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0B0F19] text-[#C8FF3D] text-xs font-bold hover:bg-[#2563EB] hover:text-white transition-colors"
+                      >
+                        {t.projects.details}
+                        {isAr ? (
+                          <ArrowLeft className="w-3.5 h-3.5" />
+                        ) : (
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        )}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
           })}
         </div>
+
+        {/* Coverflow Controls */}
+        <div className="flex flex-wrap items-center justify-center gap-4 mt-4" style={{ direction: "ltr" }}>
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            disabled={currentIndex === 0}
+            aria-label="Previous project"
+            className="w-12 h-12 rounded-full bg-white text-[#0B0F19] border-2 border-[#0B0F19] shadow-[0_4px_0_#0B0F19] flex items-center justify-center disabled:opacity-40 hover:bg-[#C8FF3D] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-[#0B0F19] text-[#C8FF3D] border border-white/20 min-w-[84px] text-center">
+            {String(currentIndex + 1).padStart(2, "0")} /{" "}
+            {String(filteredProjects.length).padStart(2, "0")}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => go(1)}
+            disabled={currentIndex === filteredProjects.length - 1}
+            aria-label="Next project"
+            className="w-12 h-12 rounded-full bg-white text-[#0B0F19] border-2 border-[#0B0F19] shadow-[0_4px_0_#0B0F19] flex items-center justify-center disabled:opacity-40 hover:bg-[#C8FF3D] transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Toggle Full Grid */}
+        <div className="text-center mt-8">
+          <button
+            type="button"
+            onClick={() => setShowAllGrid((prev) => !prev)}
+            className="tactile-btn tactile-btn-lime px-7 py-3 text-sm"
+          >
+            {showAllGrid ? <Layers className="w-4 h-4" /> : <Grid className="w-4 h-4" />}
+            {showAllGrid ? t.projects.hideAll : t.projects.showAll}
+          </button>
+        </div>
+
+        {/* Expanded All Projects Grid */}
+        {showAllGrid && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+            {filteredProjects.map((project, idx) => (
+              <div
+                key={project.title}
+                onClick={() => setModalIndex(idx)}
+                className="rounded-3xl bg-[#F6F4EE] text-[#0B0F19] border-2 border-[#0B0F19] shadow-[6px_6px_0_#0B0F19] p-5 flex flex-col justify-between cursor-pointer hover:-translate-y-1 transition-transform"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E8EEFB] text-[#2563EB] border border-[#2563EB]/25">
+                      {project.role}
+                    </span>
+                    <span className="font-mono text-xs text-[#0B0F19]/45">0{idx + 1}</span>
+                  </div>
+                  <h3 className="text-xl font-black mb-2">{project.title}</h3>
+                  <p className="text-sm text-[#0B0F19]/75 mb-4 line-clamp-3">{project.desc}</p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#0B0F19]/10">
+                  {project.tech.slice(0, 4).map((techName) => (
+                    <span
+                      key={techName}
+                      className="px-2.5 py-0.5 rounded-md bg-white border border-[#0B0F19]/20 font-mono text-[11px] font-bold"
+                    >
+                      {techName}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
+
+      {/* Quick Preview Modal */}
+      {modalProject && (
+        <div
+          onClick={() => setModalIndex(null)}
+          className="fixed inset-0 z-50 bg-[#0B0F19]/80 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl rounded-3xl bg-[#F6F4EE] text-[#0B0F19] border-3 border-[#0B0F19] shadow-[12px_12px_0_#C8FF3D] overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-5 py-3 bg-[#0B0F19] text-white">
+              <span className="font-mono text-xs text-[#C8FF3D] font-bold">
+                {modalProject.role}
+              </span>
+              <button
+                type="button"
+                onClick={() => setModalIndex(null)}
+                aria-label="Close preview"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FF5A36] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {modalProject.cover && (
+              <div className="max-h-[45vh] bg-[#0B0F19] overflow-hidden border-b-2 border-[#0B0F19]">
+                <img
+                  src={modalProject.cover}
+                  alt={modalProject.title}
+                  className="w-full h-full max-h-[45vh] object-contain mx-auto"
+                />
+              </div>
+            )}
+
+            <div className="p-6">
+              <h3 className="text-2xl sm:text-3xl font-black mb-2">{modalProject.title}</h3>
+              <p className="text-sm sm:text-base text-[#0B0F19]/75 mb-5 leading-relaxed">
+                {modalProject.desc}
+              </p>
+
+              <div className="flex flex-wrap gap-2 mb-6">
+                {modalProject.tech.map((techName) => (
+                  <span
+                    key={techName}
+                    className="px-3 py-1 rounded-full bg-white border border-[#0B0F19] font-mono text-xs font-bold"
+                  >
+                    {techName}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                {modalProject.id && (
+                  <Link
+                    href={`/projects/${modalProject.id}`}
+                    className="tactile-btn tactile-btn-primary px-5 py-2.5 text-sm"
+                  >
+                    {t.projects.details}
+                    {isAr ? (
+                      <ArrowLeft className="w-4 h-4" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4" />
+                    )}
+                  </Link>
+                )}
+                {modalProject.liveLink && (
+                  <a
+                    href={modalProject.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tactile-btn tactile-btn-lime px-5 py-2.5 text-sm"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    {t.projects.live}
+                  </a>
+                )}
+                {modalProject.codeLink && (
+                  <a
+                    href={modalProject.codeLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tactile-btn tactile-btn-light px-5 py-2.5 text-sm"
+                  >
+                    <Github className="w-4 h-4" />
+                    {t.projects.code}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
