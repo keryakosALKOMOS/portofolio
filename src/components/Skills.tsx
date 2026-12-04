@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/i18n/LanguageContext";
+import ScrollWatermark from "@/components/ScrollWatermark";
 
 const CLOUD_HIGHLIGHTS = [
   { name: "Next.js", tag: "WEB", z: 42, bg: "bg-[#0B0F19] text-white" },
@@ -51,12 +52,11 @@ export default function Skills() {
       id="skills"
       className="sheet-curve bg-[#F6F4EE] text-[#0B0F19] py-24 md:py-32 px-6 overflow-hidden z-30"
     >
-      <div
-        aria-hidden="true"
-        className="watermark-text absolute top-6 inset-inline-end-0 text-[18vw] tracking-tight"
-      >
-        STACK
-      </div>
+      <ScrollWatermark
+        text="TECH ARSENAL · STACK"
+        direction="right"
+        className="absolute top-6 inset-x-0 text-[16vw] tracking-tight"
+      />
 
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -84,11 +84,14 @@ export default function Skills() {
             className="flex flex-wrap justify-center gap-3.5 md:gap-4 transition-transform duration-200 ease-out"
             style={{ transformStyle: "preserve-3d" }}
           >
-            {CLOUD_HIGHLIGHTS.map((item) => (
+            {CLOUD_HIGHLIGHTS.map((item, idx) => (
               <div
                 key={item.name}
-                style={{ transform: `translateZ(${item.z}px)` }}
-                className={`group relative px-4 py-3 rounded-2xl border-2 border-[#0B0F19] shadow-[4px_4px_0_#0B0F19] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#2563EB] transition-all cursor-default ${item.bg}`}
+                style={{
+                  transform: `translateZ(${item.z}px)`,
+                  animationDelay: `${-(idx % 6) * 0.85}s`,
+                }}
+                className={`float-gentle group relative px-4 py-3 rounded-2xl border-2 border-[#0B0F19] shadow-[4px_4px_0_#0B0F19] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#2563EB] transition-all cursor-default ${item.bg}`}
               >
                 <span className="block font-mono text-[10px] font-bold opacity-65 mb-0.5">
                   {item.tag}

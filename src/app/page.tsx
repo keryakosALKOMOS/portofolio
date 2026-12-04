@@ -1,6 +1,7 @@
 import InteractiveCanvas from "@/components/InteractiveCanvas";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import MarqueeRibbon from "@/components/MarqueeRibbon";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
@@ -10,13 +11,28 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen">
+    <main className="relative min-h-screen overflow-x-hidden">
       <InteractiveCanvas />
       <Navbar />
       <Hero />
+      <MarqueeRibbon variant="crossed" className="-mt-8 -mb-4" />
       <About />
       <Projects />
       <Skills />
+      <MarqueeRibbon
+        variant="single"
+        items={[
+          "DOCKER",
+          "KUBERNETES",
+          "GITHUB ACTIONS",
+          "AWS CLOUD",
+          "POSTGRESQL",
+          "SUPABASE RLS",
+          "FIREBASE",
+          "SQLITE",
+        ]}
+        className="relative z-35 -mt-6 mb-4"
+      />
       <Experience />
       <DevOpsShowcase />
       <Footer />

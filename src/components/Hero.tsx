@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, Download, Mail, Smartphone, Terminal } from "lucide-react";
 import {
   GithubIcon as Github,
@@ -10,17 +10,26 @@ import {
   InstagramIcon as Instagram,
 } from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
+import ScrollWatermark from "@/components/ScrollWatermark";
 
 const FLOATING_BADGES = [
-  { label: "Next.js", tag: "WEB", x: "6%", y: "18%", depth: 36, delay: "0s", accent: "bg-[#C8FF3D] text-[#0B0F19]" },
-  { label: "Flutter", tag: "APP", x: "83%", y: "16%", depth: 50, delay: "-1.8s", accent: "bg-[#2563EB] text-white" },
-  { label: "Docker", tag: "OPS", x: "4%", y: "66%", depth: 28, delay: "-3.1s", accent: "bg-[#0B0F19] text-[#C8FF3D]" },
+  { label: "Next.js", tag: "WEB", x: "5%", y: "18%", depth: 36, delay: "0s", accent: "bg-[#C8FF3D] text-[#0B0F19]" },
+  { label: "Flutter", tag: "APP", x: "83%", y: "15%", depth: 50, delay: "-1.8s", accent: "bg-[#2563EB] text-white" },
+  { label: "Docker", tag: "OPS", x: "4%", y: "67%", depth: 28, delay: "-3.1s", accent: "bg-[#0B0F19] text-[#C8FF3D]" },
   { label: "K8s", tag: "CLOUD", x: "86%", y: "64%", depth: 44, delay: "-2.4s", accent: "bg-[#FF5A36] text-white" },
 ];
 
 export default function Hero() {
   const { t } = useLanguage();
   const stageRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end start"],
+  });
+
+  const badgesY = useTransform(scrollYProgress, [0, 1], [0, -110]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -47,22 +56,32 @@ export default function Hero() {
     <section
       id="hero"
       ref={stageRef}
-      className="relative min-h-screen flex items-center pt-28 pb-24 px-6 overflow-hidden bg-[#F6F4EE]/85"
+      className="relative min-h-screen flex items-center pt-28 pb-20 px-6 overflow-hidden bg-[#F6F4EE]/85"
       style={{ perspective: "1300px" }}
     >
-      {/* Massive Outlined Watermark */}
-      <div
-        aria-hidden="true"
-        className="watermark-text absolute inset-x-0 bottom-8 text-center text-[19vw] md:text-[15vw] tracking-tighter z-0"
-      >
-        ENGINEER
-      </div>
+      {/* Dual Moving Outlined Watermarks */}
+      <ScrollWatermark
+        text="FULLSTACK · FLUTTER · DEVOPS"
+        direction="right"
+        className="absolute inset-x-0 top-24 text-[10vw] md:text-[7vw] tracking-tight opacity-60 z-0"
+      />
+      <ScrollWatermark
+        text="ENGINEER"
+        direction="left"
+        className="absolute inset-x-0 bottom-6 text-[19vw] md:text-[15vw] tracking-tighter z-0"
+      />
 
       {/* Floating 3D Parallax Stack Chips (desktop) */}
-      <div className="hidden lg:block absolute inset-0 pointer-events-none z-10">
-        {FLOATING_BADGES.map((badge) => (
-          <div
+      <motion.div
+        style={{ y: badgesY }}
+        className="hidden lg:block absolute inset-0 pointer-events-none z-10"
+      >
+        {FLOATING_BADGES.map((badge, i) => (
+          <motion.div
             key={badge.label}
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.25 + i * 0.1, type: "spring", stiffness: 220 }}
             className="absolute transition-transform duration-150 ease-out"
             style={{
               left: badge.x,
@@ -79,9 +98,9 @@ export default function Hero() {
               </span>
               <span className="font-display font-bold text-sm text-[#0B0F19]">{badge.label}</span>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       <div className="container mx-auto max-w-6xl relative z-20">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -92,12 +111,17 @@ export default function Hero() {
             transition={{ duration: 0.65, ease: "easeOut" }}
             className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start"
           >
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0B0F19] text-[#F6F4EE] text-xs font-bold tracking-wide mb-6 shadow-[4px_4px_0_#2563EB]">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.88 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1, type: "spring", stiffness: 240 }}
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0B0F19] text-[#F6F4EE] text-xs font-bold tracking-wide mb-6 shadow-[4px_4px_0_#2563EB]"
+            >
               <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF3D] animate-pulse" />
               <span>{t.hero.availableForWork}</span>
               <span className="text-white/40">|</span>
               <span className="font-mono text-[#C8FF3D]">{t.hero.statusTag}</span>
-            </div>
+            </motion.div>
 
             <p className="font-mono text-sm font-bold text-[#2563EB] mb-2">
               {t.hero.hi} {t.hero.name}
@@ -105,9 +129,15 @@ export default function Hero() {
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.12] text-[#0B0F19] mb-6">
               {t.hero.headlineLead}{" "}
-              <span className="inline-block px-3 py-0.5 bg-[#C8FF3D] border-2 border-[#0B0F19] rounded-2xl shadow-[5px_5px_0_#0B0F19] -rotate-1">
+              <motion.span
+                initial={{ rotate: -4, scale: 0.9 }}
+                animate={{ rotate: -1, scale: 1 }}
+                transition={{ delay: 0.25, type: "spring", stiffness: 240 }}
+                whileHover={{ rotate: 1, scale: 1.04 }}
+                className="inline-block px-3 py-0.5 bg-[#C8FF3D] border-2 border-[#0B0F19] rounded-2xl shadow-[5px_5px_0_#0B0F19]"
+              >
                 {t.hero.headlineHighlight}
-              </span>{" "}
+              </motion.span>{" "}
               {t.hero.headlineTail}
             </h1>
 
@@ -121,15 +151,19 @@ export default function Hero() {
 
             {/* Tactile CTA Row */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-9">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={scrollToProjects}
                 className="tactile-btn tactile-btn-primary px-7 py-3.5 text-base"
               >
                 {t.hero.viewProjects}
                 <ArrowDownRight className="w-5 h-5 rtl:rotate-90" />
-              </button>
+              </motion.button>
 
-              <a
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 href="/portofolio/cv/Keryakos_Alkis_CV.pdf"
                 download
                 target="_blank"
@@ -138,7 +172,7 @@ export default function Hero() {
               >
                 <Download className="w-4 h-4" />
                 {t.hero.downloadCV}
-              </a>
+              </motion.a>
             </div>
 
             {/* Social Pills */}
@@ -150,23 +184,28 @@ export default function Hero() {
                 { icon: Smartphone, href: "https://wa.me/201272964356", label: "WhatsApp" },
                 { icon: Facebook, href: "https://www.facebook.com/profile.php?id=100005073047721", label: "Facebook" },
                 { icon: Instagram, href: "https://www.instagram.com/kero._._alkomos/", label: "Instagram" },
-              ].map((social) => (
-                <a
+              ].map((social, i) => (
+                <motion.a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-11 h-11 rounded-full bg-white border-2 border-[#0B0F19] shadow-[3px_3px_0_#0B0F19] flex items-center justify-center text-[#0B0F19] hover:-translate-y-1 hover:bg-[#2563EB] hover:text-white transition-all"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 + i * 0.05 }}
+                  whileHover={{ y: -4, rotate: -6 }}
+                  className="w-11 h-11 rounded-full bg-white border-2 border-[#0B0F19] shadow-[3px_3px_0_#0B0F19] flex items-center justify-center text-[#0B0F19] hover:bg-[#2563EB] hover:text-white transition-colors"
                 >
                   <social.icon className="w-5 h-5" />
-                </a>
+                </motion.a>
               ))}
             </div>
           </motion.div>
 
           {/* Right / Architectural Portrait + Floating Preview Window */}
           <motion.div
+            style={{ y: portraitY }}
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.1 }}
@@ -180,6 +219,12 @@ export default function Hero() {
                 transformStyle: "preserve-3d",
               }}
             >
+              {/* Spinning Dashed Orbit Halo */}
+              <div
+                aria-hidden="true"
+                className="animate-spin-slow absolute -inset-6 rounded-full border-2 border-dashed border-[#2563EB]/35 pointer-events-none"
+              />
+
               {/* Decorative Back Accent Card */}
               <div
                 aria-hidden="true"
@@ -196,9 +241,11 @@ export default function Hero() {
               </div>
 
               {/* Overlapping Tilted Mini Browser Preview */}
-              <a
+              <motion.a
                 href="#projects"
-                className="block absolute -bottom-2 -end-4 sm:-end-10 w-[205px] rounded-2xl bg-white border-2 border-[#0B0F19] shadow-[8px_8px_0_#0B0F19] overflow-hidden -rotate-3 hover:rotate-0 hover:scale-105 transition-transform"
+                whileHover={{ rotate: 0, scale: 1.06, y: -4 }}
+                transition={{ type: "spring", stiffness: 280, damping: 20 }}
+                className="block absolute -bottom-2 -end-4 sm:-end-10 w-[205px] rounded-2xl bg-white border-2 border-[#0B0F19] shadow-[8px_8px_0_#0B0F19] overflow-hidden -rotate-3"
               >
                 <div className="h-6 bg-[#0B0F19] px-2.5 flex items-center justify-between">
                   <div className="flex gap-1">
@@ -216,7 +263,7 @@ export default function Hero() {
                   alt="Al-Mustashar Wood ERP preview"
                   className="w-full h-24 object-cover object-top"
                 />
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         </div>

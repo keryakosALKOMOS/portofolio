@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Activity, Box, GitBranch, GitCommit, GitPullRequest, Play, Server, Star, Terminal } from "lucide-react";
 import { GithubIcon as Github } from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
+import ScrollWatermark from "@/components/ScrollWatermark";
 
 const PIPELINE_LOGS = [
   "[OK] Initializing deployment pipeline...",
@@ -73,12 +75,11 @@ export default function DevOpsShowcase() {
       id="devops"
       className="sheet-curve bg-[#E8EEFB] text-[#0B0F19] py-24 md:py-32 px-6 overflow-hidden z-50"
     >
-      <div
-        aria-hidden="true"
-        className="watermark-text absolute top-8 inset-inline-end-0 text-[16vw] tracking-tight"
-      >
-        DEVOPS
-      </div>
+      <ScrollWatermark
+        text="DEVOPS · CI/CD · CLOUD"
+        direction="right"
+        className="absolute top-6 inset-x-0 text-[15vw] tracking-tight"
+      />
 
       <div className="container mx-auto max-w-6xl relative z-10">
         {/* Header */}
@@ -132,8 +133,11 @@ export default function DevOpsShowcase() {
             >
               <div className="text-[#C8FF3D] font-bold">$ ./deploy.sh --env production</div>
               {PIPELINE_LOGS.slice(0, logCount).map((log, idx) => (
-                <div
+                <motion.div
                   key={`${runKey}-${idx}`}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.2 }}
                   className={
                     log.includes("SUCCESS")
                       ? "text-[#C8FF3D] font-bold pt-2"
@@ -141,7 +145,7 @@ export default function DevOpsShowcase() {
                   }
                 >
                   {log}
-                </div>
+                </motion.div>
               ))}
               {logCount < PIPELINE_LOGS.length && (
                 <span className="inline-block w-2.5 h-4 bg-[#C8FF3D] animate-pulse" />

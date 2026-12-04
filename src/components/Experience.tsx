@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Activity, Award, Code, Smartphone } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import ScrollWatermark from "@/components/ScrollWatermark";
 
 const CREDENTIAL_ASSETS = [
   { logo: "/portofolio/logos/AASTMT.png", bg: "bg-white", accent: "bg-[#2563EB] text-white" },
@@ -30,12 +31,12 @@ export default function Experience() {
       id="experience"
       className="sheet-curve bg-[#0B0F19] text-[#F6F4EE] py-24 md:py-32 px-6 overflow-hidden z-40"
     >
-      <div
-        aria-hidden="true"
-        className="watermark-text watermark-text-light absolute top-8 inset-inline-end-0 text-[15vw] tracking-tight"
-      >
-        JOURNEY
-      </div>
+      <ScrollWatermark
+        text="JOURNEY · CREDENTIALS"
+        light
+        direction="left"
+        className="absolute top-6 inset-x-0 text-[15vw] tracking-tight"
+      />
 
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="mb-14">

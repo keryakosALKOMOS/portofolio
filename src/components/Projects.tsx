@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +17,7 @@ import {
 import { GithubIcon as Github } from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { projectsData } from "@/data/projectsData";
+import ScrollWatermark from "@/components/ScrollWatermark";
 
 const PROJECT_COVERS: Record<string, string> = {
   "al-mustashar": "/portofolio/projects/al-mustashar/01-dashboard.png",
@@ -126,13 +128,11 @@ export default function Projects() {
       id="projects"
       className="sheet-curve bg-[#2563EB] text-white py-24 md:py-32 px-6 overflow-hidden z-20"
     >
-      <div
-        aria-hidden="true"
-        className="watermark-text absolute top-6 inset-inline-end-0 text-[18vw] tracking-tight"
-        style={{ WebkitTextStroke: "2px rgba(255,255,255,0.14)" }}
-      >
-        WORK
-      </div>
+      <ScrollWatermark
+        text="SELECTED WORK · PROJECTS"
+        direction="left"
+        className="absolute top-6 inset-x-0 text-[15vw] tracking-tight opacity-85 [&>div]:![-webkit-text-stroke:2px_rgba(255,255,255,0.16)]"
+      />
 
       <div className="container mx-auto max-w-6xl relative z-10">
         {/* Header & Filters */}
@@ -156,12 +156,20 @@ export default function Projects() {
                   setFilter(key);
                   setCurrentIndex(0);
                 }}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-black border-2 border-[#0B0F19] transition-all cursor-pointer ${filter === key
-                    ? "bg-[#C8FF3D] text-[#0B0F19] shadow-[3px_3px_0_#0B0F19]"
+                className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-black border-2 border-[#0B0F19] transition-colors cursor-pointer ${
+                  filter === key
+                    ? "text-[#0B0F19]"
                     : "bg-white/95 text-[#0B0F19] hover:bg-white"
-                  }`}
+                }`}
               >
-                {t.projects.filters[key]}
+                {filter === key && (
+                  <motion.span
+                    layoutId="projectFilterActive"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-full bg-[#C8FF3D] shadow-[3px_3px_0_#0B0F19] z-0"
+                  />
+                )}
+                <span className="relative z-10">{t.projects.filters[key]}</span>
               </button>
             ))}
           </div>
@@ -422,15 +430,24 @@ export default function Projects() {
       </div>
 
       {/* Quick Preview Modal */}
-      {modalProject && (
-        <div
-          onClick={() => setModalIndex(null)}
-          className="fixed inset-0 z-50 bg-[#0B0F19]/80 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-3xl bg-[#F6F4EE] text-[#0B0F19] border-3 border-[#0B0F19] shadow-[12px_12px_0_#C8FF3D] overflow-hidden"
+      <AnimatePresence>
+        {modalProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalIndex(null)}
+            className="fixed inset-0 z-50 bg-[#0B0F19]/80 backdrop-blur-md flex items-center justify-center p-4"
+            style={{ perspective: "1000px" }}
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85, rotateX: 14, y: 24 }}
+              animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 16 }}
+              transition={{ type: "spring", stiffness: 320, damping: 26 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl rounded-3xl bg-[#F6F4EE] text-[#0B0F19] border-3 border-[#0B0F19] shadow-[12px_12px_0_#C8FF3D] overflow-hidden"
+            >
             <div className="flex items-center justify-between px-5 py-3 bg-[#0B0F19] text-white">
               <span className="font-mono text-xs text-[#C8FF3D] font-bold">
                 {modalProject.role}
@@ -510,9 +527,10 @@ export default function Projects() {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

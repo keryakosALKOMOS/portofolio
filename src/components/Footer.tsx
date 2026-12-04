@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Mail, MapPin, Smartphone } from "lucide-react";
 import {
   GithubIcon as Github,
@@ -8,6 +10,7 @@ import {
   InstagramIcon as Instagram,
 } from "@/components/Icons";
 import { useLanguage } from "@/i18n/LanguageContext";
+import ScrollWatermark from "@/components/ScrollWatermark";
 
 const FLOATING_CHIPS = [
   { text: "Next.js", top: "16%", left: "7%", delay: "0s" },
@@ -18,6 +21,12 @@ const FLOATING_CHIPS = [
 
 export default function Footer() {
   const { t } = useLanguage();
+  const ctaRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ctaRef,
+    offset: ["start end", "end end"],
+  });
+  const chipsY = useTransform(scrollYProgress, [0, 1], [50, -30]);
 
   const socialLinks = [
     { icon: Linkedin, href: "https://www.linkedin.com/in/keryakos-alkis/", label: "LinkedIn" },
@@ -31,19 +40,21 @@ export default function Footer() {
     <>
       {/* Bold Finale CTA Sheet */}
       <section
+        ref={ctaRef}
         id="contact"
         className="sheet-curve bg-[#2563EB] text-white py-28 md:py-36 px-6 overflow-hidden relative z-[60]"
       >
-        <div
-          aria-hidden="true"
-          className="watermark-text absolute inset-x-0 top-10 text-center text-[17vw]"
-          style={{ WebkitTextStroke: "2px rgba(255,255,255,0.14)" }}
-        >
-          CONTACT
-        </div>
+        <ScrollWatermark
+          text="LET'S BUILD · CONTACT"
+          direction="left"
+          className="absolute inset-x-0 top-8 text-[15vw] [&>div]:![-webkit-text-stroke:2px_rgba(255,255,255,0.16)]"
+        />
 
         {/* Floating Badges */}
-        <div className="hidden md:block pointer-events-none">
+        <motion.div
+          style={{ y: chipsY }}
+          className="hidden md:block absolute inset-0 pointer-events-none"
+        >
           {FLOATING_CHIPS.map((chip) => (
             <span
               key={chip.text}
@@ -59,7 +70,7 @@ export default function Footer() {
               {chip.text}
             </span>
           ))}
-        </div>
+        </motion.div>
 
         <div className="container mx-auto max-w-3xl text-center relative z-10">
           <span className="inline-block px-4 py-1 rounded-full bg-[#0B0F19] text-[#C8FF3D] font-mono text-xs font-bold tracking-widest mb-6">

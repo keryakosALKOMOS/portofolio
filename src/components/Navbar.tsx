@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Globe, Menu, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -11,6 +12,13 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   const navItems = [
     { id: "hero", label: t.nav.home },
@@ -59,13 +67,20 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Top Scroll Progress Line */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="fixed top-0 inset-x-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#C8FF3D] to-[#FF5A36] origin-left z-[60] pointer-events-none"
+      />
+
       {/* Desktop Floating Pill Navbar */}
       <nav
         aria-label="Primary navigation"
         className={`hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-50 items-center gap-1 px-2.5 py-2 rounded-full border-2 border-[#0B0F19] transition-all duration-300 ${
           scrolled
-            ? "bg-[#F6F4EE]/90 backdrop-blur-md shadow-[0_8px_0_#0B0F19,0_16px_30px_rgba(11,15,25,0.16)]"
-            : "bg-[#FFFFFF]/85 backdrop-blur-sm shadow-[0_5px_0_#0B0F19]"
+            ? "bg-[#F6F4EE]/92 backdrop-blur-md shadow-[0_8px_0_#0B0F19,0_16px_30px_rgba(11,15,25,0.16)]"
+            : "bg-[#FFFFFF]/88 backdrop-blur-sm shadow-[0_5px_0_#0B0F19]"
         }`}
       >
         <span className="px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#2563EB] select-none">
@@ -78,13 +93,18 @@ export default function Navbar() {
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
-              className={`px-3.5 py-1.5 rounded-full text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
-                isActive
-                  ? "bg-[#2563EB] text-white shadow-[0_3px_0_#0B0F19]"
-                  : "text-[#0B0F19] hover:bg-[#E8EEFB]"
+              className={`relative px-3.5 py-1.5 rounded-full text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                isActive ? "text-white" : "text-[#0B0F19] hover:bg-[#E8EEFB]"
               }`}
             >
-              {item.label}
+              {isActive && (
+                <motion.span
+                  layoutId="activeNavPill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-[#2563EB] shadow-[0_3px_0_#0B0F19] z-0"
+                />
+              )}
+              <span className="relative z-10">{item.label}</span>
             </button>
           );
         })}
