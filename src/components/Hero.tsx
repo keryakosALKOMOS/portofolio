@@ -193,11 +193,6 @@ export default function Hero() {
                   alt="Keryakos Alkis Felopater"
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute top-5 inset-x-0 flex justify-center">
-                  <span className="px-3 py-1 rounded-full bg-[#0B0F19]/85 backdrop-blur-sm text-[#C8FF3D] font-mono text-[11px] font-bold border border-white/20">
-                    &lt;Fullstack + DevOps /&gt;
-                  </span>
-                </div>
               </div>
 
               {/* Overlapping Tilted Mini Browser Preview */}
