@@ -126,12 +126,21 @@ export default function CommandPalette() {
         },
       },
       {
-        id: "act-cv",
+        id: "act-cv-fullstack",
         group: "actions",
-        label: t.commandPalette.actions.downloadCv,
+        label: t.commandPalette.actions.downloadFullstackCv,
         action: () => {
           setOpen(false);
-          window.open("/portofolio/cv/Keryakos_Alkis_CV.pdf", "_blank", "noopener,noreferrer");
+          window.open("/portofolio/cv/Keryakos_Alkis_FullStack_CV.pdf", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "act-cv-flutter",
+        group: "actions",
+        label: t.commandPalette.actions.downloadFlutterCv,
+        action: () => {
+          setOpen(false);
+          window.open("/portofolio/cv/Keryakos_Alkis_Flutter_CV.pdf", "_blank", "noopener,noreferrer");
         },
       },
     ];
@@ -158,7 +167,7 @@ export default function CommandPalette() {
   const getIcon = (item: PaletteItem) => {
     if (item.group === "projects") return FolderGit2;
     if (item.id === "act-lang") return Globe;
-    if (item.id === "act-cv") return Download;
+    if (item.id.startsWith("act-cv")) return Download;
     if (item.group === "actions") return Copy;
     return Hash;
   };

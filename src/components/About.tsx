@@ -35,7 +35,7 @@ function CountUpStat({
       className="p-4 rounded-2xl bg-[#141B2D] border border-white/15 shadow-[4px_4px_0_#2563EB]"
     >
       <div className="font-display text-2xl sm:text-3xl font-black text-[#C8FF3D]">
-        {display.toLocaleString("en-US")}
+        {display.toLocaleString()}
         {suffix}
       </div>
       <div className="text-xs font-bold text-white/70 mt-0.5">{label}</div>

@@ -150,7 +150,7 @@ export default function Hero() {
             </p>
 
             {/* Tactile CTA Row */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-9">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-9">
               <motion.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
@@ -164,14 +164,27 @@ export default function Hero() {
               <motion.a
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                href="/portofolio/cv/Keryakos_Alkis_CV.pdf"
+                href="/portofolio/cv/Keryakos_Alkis_FullStack_CV.pdf"
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tactile-btn tactile-btn-light px-7 py-3.5 text-base"
+                className="tactile-btn tactile-btn-light px-6 py-3.5 text-sm sm:text-base"
               >
                 <Download className="w-4 h-4" />
-                {t.hero.downloadCV}
+                {t.hero.downloadFullstackCV}
+              </motion.a>
+
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                href="/portofolio/cv/Keryakos_Alkis_Flutter_CV.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tactile-btn tactile-btn-lime px-6 py-3.5 text-sm sm:text-base"
+              >
+                <Download className="w-4 h-4" />
+                {t.hero.downloadFlutterCV}
               </motion.a>
             </div>
 
