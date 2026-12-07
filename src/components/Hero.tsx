@@ -15,8 +15,8 @@ import ScrollWatermark from "@/components/ScrollWatermark";
 const FLOATING_BADGES = [
   { label: "Next.js", tag: "WEB", x: "5%", y: "18%", depth: 36, delay: "0s", accent: "bg-[#C8FF3D] text-[#0B0F19]" },
   { label: "Flutter", tag: "APP", x: "83%", y: "15%", depth: 50, delay: "-1.8s", accent: "bg-[#2563EB] text-white" },
-  { label: "Docker", tag: "OPS", x: "4%", y: "67%", depth: 28, delay: "-3.1s", accent: "bg-[#0B0F19] text-[#C8FF3D]" },
-  { label: "K8s", tag: "CLOUD", x: "86%", y: "64%", depth: 44, delay: "-2.4s", accent: "bg-[#FF5A36] text-white" },
+  { label: "Docker", tag: "OPS", x: "3%", y: "76%", depth: 28, delay: "-3.1s", accent: "bg-[#0B0F19] text-[#C8FF3D]" },
+  { label: "K8s", tag: "CLOUD", x: "89%", y: "80%", depth: 44, delay: "-2.4s", accent: "bg-[#FF5A36] text-white" },
 ];
 
 export default function Hero() {
