@@ -123,23 +123,29 @@ export default function Hero() {
               <span className="font-mono text-[#C8FF3D]">{t.hero.statusTag}</span>
             </motion.div>
 
-            <p className="font-mono text-sm font-bold text-[#2563EB] mb-2">
-              {t.hero.hi} {t.hero.name}
+            <p className="font-mono text-sm sm:text-base font-bold text-[#2563EB] tracking-wide mb-2">
+              {t.hero.hi}
             </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.12] text-[#0B0F19] mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.12] text-[#0B0F19] mb-4">
+              <span className="underline decoration-[#2563EB] decoration-4 underline-offset-8">
+                {t.hero.name}
+              </span>
+            </h1>
+
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-[1.35] text-[#0B0F19]/90 mb-5">
               {t.hero.headlineLead}{" "}
               <motion.span
                 initial={{ rotate: -4, scale: 0.9 }}
                 animate={{ rotate: -1, scale: 1 }}
                 transition={{ delay: 0.25, type: "spring", stiffness: 240 }}
                 whileHover={{ rotate: 1, scale: 1.04 }}
-                className="inline-block px-3 py-0.5 bg-[#C8FF3D] border-2 border-[#0B0F19] rounded-2xl shadow-[5px_5px_0_#0B0F19]"
+                className="inline-block px-3 py-0.5 bg-[#C8FF3D] border-2 border-[#0B0F19] rounded-xl shadow-[4px_4px_0_#0B0F19]"
               >
                 {t.hero.headlineHighlight}
               </motion.span>{" "}
               {t.hero.headlineTail}
-            </h1>
+            </h2>
 
             <p className="font-mono text-sm sm:text-base font-bold text-[#0B0F19]/80 mb-3">
               {t.hero.roles}
